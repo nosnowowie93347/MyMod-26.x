@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "azurite",
+  "ingredients": [
+    "firstmod:azurite_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "firstmod:azurite"
+  }
+}
