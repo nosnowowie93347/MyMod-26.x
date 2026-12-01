@@ -59,11 +59,18 @@ public class FirstMod {
         }
         if(event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(ModItems.AZURITE_SWORD);
+            event.accept(ModItems.AZURITE_AXE);
             event.accept(ModItems.AZURITE_SPEAR);
             event.accept(ModItems.AZURITE_HELMET);
             event.accept(ModItems.AZURITE_CHESTPLATE);
             event.accept(ModItems.AZURITE_LEGGINGS);
             event.accept(ModItems.AZURITE_BOOTS);
+            event.accept(ModItems.AZURITE_HORSE_ARMOR);
+        }
+        if(event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(ModItems.AZURITE_PICKAXE);
+            event.accept(ModItems.AZURITE_SHOVEL);
+            event.accept(ModItems.AZURITE_HOE);
         }
 
         if(event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
