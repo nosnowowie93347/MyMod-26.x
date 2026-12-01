@@ -1,0 +1,10 @@
+{
+  "values": {
+    "firstmod:onion": {
+      "chance": 0.75
+    },
+    "firstmod:onion_seeds": {
+      "chance": 0.6
+    }
+  }
+}
