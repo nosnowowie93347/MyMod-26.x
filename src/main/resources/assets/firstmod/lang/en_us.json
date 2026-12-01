@@ -23,6 +23,10 @@
   "item.firstmod.data_tablet": "Data Tablet",
 
   "item.firstmod.azurite_bow": "Azurite Bow",
+
+  "item.firstmod.onion_seeds": "Onion Seeds",
+
+  "item.firstmod.bar_brawl_music_disc": "Bar Brawl Music Disc",
   
   "block.firstmod.azurite_block": "Block of Azurite",
   "block.firstmod.raw_azurite_block": "Block of Raw Azurite",
@@ -52,7 +56,13 @@
   "painting.firstmod.world.title": "World",
   "painting.firstmod.world.author": "NanoAttack",
 
+  "jukebox_song.firstmod.bar_brawl": "Bryan Tech - Bar Brawl (CC0)",
+
   "stat.firstmod.valuables_found": "Valuables Found",
+
+  "sounds.firstmod.valuables_found": "Found Valuables",
+  "sounds.firstmod.valuables_not_found": "Did not find Valuables",
+  "sounds.firstmod.bar_brawl": "Playing Bar Brawl Music Disc",
 
   "tooltip.firstmod.onion.tooltip": "Tastes like an Onion...",
   "tooltip.firstmod.magic_block.tooltip": "It's quite §9MAGICAL§r",

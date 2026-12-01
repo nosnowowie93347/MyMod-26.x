@@ -20,10 +20,12 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.princesssj.firstmod.data.ModDataComponents;
 import net.princesssj.firstmod.item.ModItems;
+import net.princesssj.firstmod.sound.ModSounds;
 import net.princesssj.firstmod.stat.ModStats;
 import net.princesssj.firstmod.tags.ModTags;
 
 import java.util.function.Consumer;
+
 
 public class MetalDetectorItem extends Item {
     public MetalDetectorItem(Properties properties) {
@@ -50,8 +52,8 @@ public class MetalDetectorItem extends Item {
                     // damage the item
                     context.getItemInHand().hurtAndBreak(1, player, context.getHand());
                     // play sound
-                    level.playSound(null, positionClicked, SoundEvents.AMETHYST_BLOCK_CHIME,
-                            SoundSource.BLOCKS, 1.5f, 1f);
+                    level.playSound(null, positionClicked, ModSounds.VALUABLES_FOUND.get(),
+                            SoundSource.BLOCKS, 1.5f, 0.8F + level.getRandom().nextFloat() * 0.4F);
                     // spawn particles
                     spawnFoundParticles(level, positionClicked, blockState);
 
@@ -64,6 +66,8 @@ public class MetalDetectorItem extends Item {
 
             if(!foundBlock) {
                 outputNoValuablesFound(player);
+                level.playSound(null, positionClicked, ModSounds.VALUABLES_NOT_FOUND.get(),
+                        SoundSource.BLOCKS, 1.5f, 0.8F + level.getRandom().nextFloat() * 0.4F);
             }
         }
 

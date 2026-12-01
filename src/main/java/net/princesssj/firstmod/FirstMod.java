@@ -3,6 +3,7 @@ package net.princesssj.firstmod;
 import net.princesssj.firstmod.block.ModBlocks;
 import net.princesssj.firstmod.data.ModDataComponents;
 import net.princesssj.firstmod.item.ModItems;
+import net.princesssj.firstmod.sound.ModSounds;
 import net.princesssj.firstmod.stat.ModStats;
 import org.slf4j.Logger;
 
@@ -37,6 +38,8 @@ public class FirstMod {
 
         ModDataComponents.register(modEventBus);
         ModStats.register(modEventBus);
+
+        ModSounds.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (FirstMod) to respond directly to events.

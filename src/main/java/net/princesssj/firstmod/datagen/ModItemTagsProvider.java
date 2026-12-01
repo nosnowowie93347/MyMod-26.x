@@ -40,5 +40,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.FOOT_ARMOR).add(ModItems.AZURITE_BOOTS.get());
 
         tag(ItemTags.BOW_ENCHANTABLE).add(ModItems.AZURITE_BOW.get());
+
+        tag(ItemTags.CREEPER_DROP_MUSIC_DISCS).add(ModItems.BAR_BRAWL_MUSIC_DISC.get());
     }
 }

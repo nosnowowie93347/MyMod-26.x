@@ -59,6 +59,8 @@ public class ModModelProvider extends ModelProvider {
         itemModels.createFlatItemModel(ModItems.AZURITE_BOW.get(), ModelTemplates.BOW);
         itemModels.generateBow(ModItems.AZURITE_BOW.get());
 
+        itemModels.generateFlatItem(ModItems.BAR_BRAWL_MUSIC_DISC.get(), ModelTemplates.FLAT_ITEM);
+
 
         /* BLOCKS */
         blockModels.createTrivialCube(ModBlocks.RAW_AZURITE_BLOCK.get());

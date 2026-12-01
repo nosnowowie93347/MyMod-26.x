@@ -12,6 +12,7 @@ import net.princesssj.firstmod.block.ModBlocks;
 import net.princesssj.firstmod.food.ModFoods;
 import net.princesssj.firstmod.item.custom.DataTabletItem;
 import net.princesssj.firstmod.item.custom.MetalDetectorItem;
+import net.princesssj.firstmod.sound.ModSounds;
 
 import java.util.function.Consumer;
 
@@ -70,6 +71,9 @@ public class ModItems {
 
     public static final DeferredItem<Item> ONION_SEEDS = ITEMS.registerItem("onion_seeds",
             properties -> new BlockItem(ModBlocks.ONION_CROP.get(), properties));
+
+    public static final DeferredItem<Item> BAR_BRAWL_MUSIC_DISC = ITEMS.registerItem("bar_brawl_music_disc",
+            properties -> new Item(properties.jukeboxPlayable(ModSounds.BAR_BRAWL_KEY).rarity(Rarity.EPIC).stacksTo(1)));
 
 
 

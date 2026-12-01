@@ -32,5 +32,7 @@ public class FirstModDataGen {
         generator.addProvider(true, new ModEquipmentAssetProvider(packOutput));
         generator.addProvider(true, new ModDatapackProvider(packOutput, lookupProvider));
         generator.addProvider(true, new ModPaintingTagsProvider(packOutput, lookupProvider));
+
+        generator.addProvider(true, new ModSoundsProvider(packOutput));
     }
 }

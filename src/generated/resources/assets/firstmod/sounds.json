@@ -1,0 +1,23 @@
+{
+  "bar_brawl": {
+    "sounds": [
+      {
+        "name": "firstmod:bar_brawl",
+        "stream": true
+      }
+    ],
+    "subtitle": "sounds.firstmod.bar_brawl"
+  },
+  "valuables_found": {
+    "sounds": [
+      "firstmod:valuables_found"
+    ],
+    "subtitle": "sounds.firstmod.valuables_found"
+  },
+  "valuables_not_found": {
+    "sounds": [
+      "firstmod:valuables_not_found"
+    ],
+    "subtitle": "sounds.firstmod.valuables_not_found"
+  }
+}
