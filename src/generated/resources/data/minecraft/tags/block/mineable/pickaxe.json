@@ -10,6 +10,7 @@
     "firstmod:azurite_stairs",
     "firstmod:azurite_slab",
     "firstmod:azurite_pressure_plate",
-    "firstmod:azurite_button"
+    "firstmod:azurite_button",
+    "firstmod:azurite_lamp"
   ]
 }

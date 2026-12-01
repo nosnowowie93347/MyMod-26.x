@@ -17,6 +17,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.princesssj.firstmod.FirstMod;
+import net.princesssj.firstmod.block.custom.AzuriteLampBlock;
 import net.princesssj.firstmod.block.custom.MagicBlock;
 import net.princesssj.firstmod.item.ModItems;
 
@@ -82,6 +83,10 @@ public class ModBlocks {
     public static final DeferredBlock<Block> AZURITE_TRAPDOOR = registerBlock("azurite_trapdoor",
             properties -> new TrapDoorBlock(BlockSetType.IRON, properties.strength(2F)
                     .requiresCorrectToolForDrops().sound(SoundType.AMETHYST).noOcclusion()));
+
+    public static final DeferredBlock<Block> AZURITE_LAMP = registerBlock("azurite_lamp",
+            properties -> new AzuriteLampBlock(properties.strength(2F)
+                    .requiresCorrectToolForDrops().lightLevel(state -> state.getValue(AzuriteLampBlock.CLICKED) ? 15 : 0)));
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Function<BlockBehaviour.Properties, T> function, Component... components) {
         DeferredBlock<T> toReturn = BLOCKS.registerBlock(name, function);

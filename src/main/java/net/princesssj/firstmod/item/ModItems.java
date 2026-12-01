@@ -9,6 +9,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.princesssj.firstmod.FirstMod;
 import net.princesssj.firstmod.food.ModFoods;
+import net.princesssj.firstmod.item.custom.DataTabletItem;
 import net.princesssj.firstmod.item.custom.MetalDetectorItem;
 
 import java.util.function.Consumer;
@@ -59,6 +60,9 @@ public class ModItems {
 
     public static final DeferredItem<Item> AZURITE_HORSE_ARMOR = ITEMS.registerItem("azurite_horse_armor",
             properties -> new Item(properties.horseArmor(ModArmorMaterials.AZURITE_ARMOR_MATERIAL)));
+
+    public static final DeferredItem<Item> DATA_TABLET = ITEMS.registerItem("data_tablet",
+            properties -> new DataTabletItem(properties.stacksTo(1)));
 
 
 

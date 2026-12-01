@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "clicked=false": {
+      "model": "firstmod:block/azurite_lamp"
+    },
+    "clicked=true": {
+      "model": "firstmod:block/azurite_lamp_on"
+    }
+  }
+}

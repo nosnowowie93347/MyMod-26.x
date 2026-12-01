@@ -29,7 +29,9 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.AZURITE_STAIRS.get())
                 .add(ModBlocks.AZURITE_SLAB.get())
                 .add(ModBlocks.AZURITE_PRESSURE_PLATE.get())
-                .add(ModBlocks.AZURITE_BUTTON.get());
+                .add(ModBlocks.AZURITE_BUTTON.get())
+                .add(ModBlocks.AZURITE_LAMP.get());
+
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(ModBlocks.AZURITE_BLOCK.get())
                 .add(ModBlocks.AZURITE_DOOR.get())

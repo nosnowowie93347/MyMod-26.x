@@ -18,6 +18,8 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.princesssj.firstmod.data.ModDataComponents;
+import net.princesssj.firstmod.item.ModItems;
 import net.princesssj.firstmod.tags.ModTags;
 
 import java.util.function.Consumer;
@@ -52,6 +54,7 @@ public class MetalDetectorItem extends Item {
                     // spawn particles
                     spawnFoundParticles(level, positionClicked, blockState);
 
+                    addDataToDataTablet(player, positionClicked.below(i));
 
                     break;
                 }
@@ -63,6 +66,15 @@ public class MetalDetectorItem extends Item {
         }
 
         return InteractionResult.SUCCESS;
+    }
+
+    private void addDataToDataTablet(Player player, BlockPos position) {
+        int slotIndex = player.getInventory().findSlotMatchingItem(new ItemStack(ModItems.DATA_TABLET.get()));
+        if(slotIndex == -1) {
+            return;
+        }
+        ItemStack dataTablet = player.getInventory().getItem(slotIndex);
+        dataTablet.set(ModDataComponents.COORDINATES, position);
     }
 
     private void spawnFoundParticles(Level level, BlockPos positionClicked, BlockState blockState) {
