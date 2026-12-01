@@ -76,6 +76,12 @@ public class ModBlocks {
     public static final DeferredBlock<Block> AZURITE_WALL = registerBlock("azurite_wall",
             properties -> new WallBlock(properties.strength(2F)
                     .requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
+    public static final DeferredBlock<Block> AZURITE_DOOR = registerBlock("azurite_door",
+            properties -> new DoorBlock(BlockSetType.IRON, properties.strength(2F)
+                    .requiresCorrectToolForDrops().sound(SoundType.AMETHYST).noOcclusion()));
+    public static final DeferredBlock<Block> AZURITE_TRAPDOOR = registerBlock("azurite_trapdoor",
+            properties -> new TrapDoorBlock(BlockSetType.IRON, properties.strength(2F)
+                    .requiresCorrectToolForDrops().sound(SoundType.AMETHYST).noOcclusion()));
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Function<BlockBehaviour.Properties, T> function, Component... components) {
         DeferredBlock<T> toReturn = BLOCKS.registerBlock(name, function);

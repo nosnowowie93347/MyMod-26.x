@@ -20,6 +20,8 @@
   "block.firstmod.azurite_fence": "Azurite Fence",
   "block.firstmod.azurite_fence_gate": "Azurite Fence Gate",
   "block.firstmod.azurite_wall": "Azurite Wall",
+  "block.firstmod.azurite_door": "Azurite Door",
+  "block.firstmod.azurite_trapdoor": "Azurite Trapdoor",
 
   "tooltip.firstmod.onion.tooltip": "Tastes like an Onion...",
   "tooltip.firstmod.magic_block.tooltip": "It's quite §9MAGICAL§r",
