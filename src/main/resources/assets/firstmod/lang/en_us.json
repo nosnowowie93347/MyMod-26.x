@@ -6,6 +6,13 @@
   "item.firstmod.metal_detector": "Metal Detector",
   "item.firstmod.metal_detector.no_valuables": "No Valuables Found!",
 
+  "item.firstmod.azurite_sword": "Azurite Sword",
+  "item.firstmod.azurite_pickaxe": "Azurite Pickaxe",
+  "item.firstmod.azurite_shovel": "Azurite Shovel",
+  "item.firstmod.azurite_axe": "Azurite Axe",
+  "item.firstmod.azurite_hoe": "Azurite Hoe",
+  "item.firstmod.azurite_spear": "Azurite Spear",
+  
   "block.firstmod.azurite_block": "Block of Azurite",
   "block.firstmod.raw_azurite_block": "Block of Raw Azurite",
   "block.firstmod.azurite_ore": "Azurite Ore",
