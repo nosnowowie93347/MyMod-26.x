@@ -8,8 +8,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.princesssj.firstmod.datagen.*;
-import net.princesssj.firstmod.datagen.villager.ModVillagerTradeTags;
-
 import java.util.Collections;
 import java.util.List;
 
@@ -37,6 +35,5 @@ public class FirstModDataGen {
         generator.addProvider(true, new ModSoundsProvider(packOutput));
         generator.addProvider(true, new ModAdvancements(packOutput, lookupProvider));
 
-        generator.addProvider(true, new ModVillagerTradeTags(packOutput, lookupProvider));
     }
 }
