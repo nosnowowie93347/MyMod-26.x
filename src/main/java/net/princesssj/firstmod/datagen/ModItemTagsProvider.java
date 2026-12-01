@@ -38,5 +38,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.CHEST_ARMOR).add(ModItems.AZURITE_CHESTPLATE.get());
         tag(ItemTags.LEG_ARMOR).add(ModItems.AZURITE_LEGGINGS.get());
         tag(ItemTags.FOOT_ARMOR).add(ModItems.AZURITE_BOOTS.get());
+
+        tag(ItemTags.BOW_ENCHANTABLE).add(ModItems.AZURITE_BOW.get());
     }
 }

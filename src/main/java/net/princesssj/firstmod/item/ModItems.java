@@ -64,6 +64,9 @@ public class ModItems {
     public static final DeferredItem<Item> DATA_TABLET = ITEMS.registerItem("data_tablet",
             properties -> new DataTabletItem(properties.stacksTo(1)));
 
+    public static final DeferredItem<Item> AZURITE_BOW = ITEMS.registerItem("azurite_bow",
+            properties -> new BowItem(properties.durability(750)));
+
 
 
     public static void register(IEventBus eventBus) {
