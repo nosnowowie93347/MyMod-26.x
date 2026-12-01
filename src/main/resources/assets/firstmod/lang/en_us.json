@@ -15,6 +15,8 @@
   "block.firstmod.magic_block": "Magic Block",
   "block.firstmod.azurite_stairs": "Azurite Stairs",
   "block.firstmod.azurite_slab": "Azurite Slab",
+  "block.firstmod.azurite_button": "Azurite Button",
+  "block.firstmod.azurite_pressure_plate": "Azurite Pressure Plate",
 
   "tooltip.firstmod.onion.tooltip": "Tastes like an Onion...",
   "tooltip.firstmod.magic_block.tooltip": "It's quite §9MAGICAL§r",

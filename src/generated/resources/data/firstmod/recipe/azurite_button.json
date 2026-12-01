@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "azurite",
+  "ingredients": [
+    "firstmod:azurite"
+  ],
+  "result": {
+    "id": "firstmod:azurite_button"
+  }
+}

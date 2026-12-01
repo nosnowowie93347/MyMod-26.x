@@ -38,5 +38,14 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         tag(ModTags.Blocks.METAL_DETECTABLES)
                 .addTag(Tags.Blocks.ORES);
+
+        tag(BlockTags.STAIRS)
+                .add(ModBlocks.AZURITE_STAIRS.get());
+        tag(BlockTags.SLABS)
+                .add(ModBlocks.AZURITE_SLAB.get());
+        tag(BlockTags.PRESSURE_PLATES)
+                .add(ModBlocks.AZURITE_PRESSURE_PLATE.get());
+        tag(BlockTags.BUTTONS)
+                .add(ModBlocks.AZURITE_BUTTON.get());
     }
 }
