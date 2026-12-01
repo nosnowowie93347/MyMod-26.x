@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "firstmod:azurite"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "firstmod:azurite"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "firstmod:azurite"
+      }
+    ]
+  }
+}

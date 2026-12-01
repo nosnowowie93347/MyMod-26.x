@@ -28,5 +28,7 @@ public class FirstModDataGen {
 
         generator.addProvider(true, new ModRecipeProvider.Runner(packOutput, lookupProvider));
         generator.addProvider(true, new ModItemTagsProvider(packOutput, lookupProvider));
+
+        generator.addProvider(true, new ModEquipmentAssetProvider(packOutput));
     }
 }

@@ -57,6 +57,14 @@ public class FirstMod {
         if(event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
             event.accept(ModItems.ONION);
         }
+        if(event.getTabKey() == CreativeModeTabs.COMBAT) {
+            event.accept(ModItems.AZURITE_SWORD);
+            event.accept(ModItems.AZURITE_SPEAR);
+            event.accept(ModItems.AZURITE_HELMET);
+            event.accept(ModItems.AZURITE_CHESTPLATE);
+            event.accept(ModItems.AZURITE_LEGGINGS);
+            event.accept(ModItems.AZURITE_BOOTS);
+        }
 
         if(event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(ModBlocks.AZURITE_BLOCK);
