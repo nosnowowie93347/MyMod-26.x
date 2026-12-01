@@ -16,6 +16,7 @@ import net.minecraft.data.PackOutput;
 import net.princesssj.firstmod.FirstMod;
 import net.princesssj.firstmod.block.ModBlocks;
 import net.princesssj.firstmod.block.custom.AzuriteLampBlock;
+import net.princesssj.firstmod.block.custom.OnionCropBlock;
 import net.princesssj.firstmod.data.ModDataComponents;
 import net.princesssj.firstmod.item.ModArmorMaterials;
 import net.princesssj.firstmod.item.ModItems;
@@ -82,5 +83,7 @@ public class ModModelProvider extends ModelProvider {
                 MultiVariantGenerator.dispatch(ModBlocks.AZURITE_LAMP.get()).with(BlockModelGenerators.createBooleanModelDispatch(AzuriteLampBlock.CLICKED,
                         BlockModelGenerators.plainVariant(blockModels.createSuffixedVariant(ModBlocks.AZURITE_LAMP.get(), "_on", ModelTemplates.CUBE_ALL, TextureMapping::cube)),
                         BlockModelGenerators.plainVariant(TexturedModel.CUBE.create(ModBlocks.AZURITE_LAMP.get(), blockModels.modelOutput)))));
+
+        blockModels.createCropBlock(ModBlocks.ONION_CROP.get(), OnionCropBlock.AGE, 0, 1, 2, 3);
     }
 }

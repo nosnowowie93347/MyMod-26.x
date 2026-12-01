@@ -19,6 +19,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.princesssj.firstmod.FirstMod;
 import net.princesssj.firstmod.block.custom.AzuriteLampBlock;
 import net.princesssj.firstmod.block.custom.MagicBlock;
+import net.princesssj.firstmod.block.custom.OnionCropBlock;
 import net.princesssj.firstmod.item.ModItems;
 
 import java.util.function.Consumer;
@@ -87,6 +88,10 @@ public class ModBlocks {
     public static final DeferredBlock<Block> AZURITE_LAMP = registerBlock("azurite_lamp",
             properties -> new AzuriteLampBlock(properties.strength(2F)
                     .requiresCorrectToolForDrops().lightLevel(state -> state.getValue(AzuriteLampBlock.CLICKED) ? 15 : 0)));
+
+    public static final DeferredBlock<Block> ONION_CROP = BLOCKS.registerBlock("onion_crop",
+            properties -> new OnionCropBlock(properties.randomTicks().sound(SoundType.CROP)
+                    .instabreak().noCollision().pushReaction(PushReaction.DESTROY)));
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Function<BlockBehaviour.Properties, T> function, Component... components) {
         DeferredBlock<T> toReturn = BLOCKS.registerBlock(name, function);

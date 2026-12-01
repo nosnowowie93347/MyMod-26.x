@@ -8,6 +8,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.princesssj.firstmod.FirstMod;
+import net.princesssj.firstmod.block.ModBlocks;
 import net.princesssj.firstmod.food.ModFoods;
 import net.princesssj.firstmod.item.custom.DataTabletItem;
 import net.princesssj.firstmod.item.custom.MetalDetectorItem;
@@ -66,6 +67,10 @@ public class ModItems {
 
     public static final DeferredItem<Item> AZURITE_BOW = ITEMS.registerItem("azurite_bow",
             properties -> new BowItem(properties.durability(750)));
+
+    public static final DeferredItem<Item> ONION_SEEDS = ITEMS.registerItem("onion_seeds",
+            properties -> new BlockItem(ModBlocks.ONION_CROP.get(), properties));
+
 
 
 
