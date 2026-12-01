@@ -1,0 +1,13 @@
+{
+  "asset_id": "firstmod:saw_them",
+  "author": {
+    "color": "gray",
+    "translate": "painting.firstmod.saw_them.author"
+  },
+  "height": 2,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.firstmod.saw_them.title"
+  },
+  "width": 2
+}

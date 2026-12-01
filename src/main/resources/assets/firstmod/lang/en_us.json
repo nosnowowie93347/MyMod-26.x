@@ -43,6 +43,13 @@
 
   "block.firstmod.azurite_lamp": "Azurite Lamp",
 
+  "painting.firstmod.shrimp.title": "Shrimp",
+  "painting.firstmod.shrimp.author": "NanoAttack",
+  "painting.firstmod.saw_them.title": "Saw Them",
+  "painting.firstmod.saw_them.author": "NanoAttack",
+  "painting.firstmod.world.title": "World",
+  "painting.firstmod.world.author": "NanoAttack",
+
   "tooltip.firstmod.onion.tooltip": "Tastes like an Onion...",
   "tooltip.firstmod.magic_block.tooltip": "It's quite §9MAGICAL§r",
   "tooltip.firstmod.metal_detector.shift_down": "Discover valuables by clicking on Blocks",
