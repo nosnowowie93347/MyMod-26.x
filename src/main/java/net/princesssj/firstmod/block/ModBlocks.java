@@ -10,6 +10,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.princesssj.firstmod.FirstMod;
+import net.princesssj.firstmod.block.custom.MagicBlock;
 import net.princesssj.firstmod.item.ModItems;
 
 import java.util.function.Function;
@@ -38,6 +39,10 @@ public class ModBlocks {
     public static final DeferredBlock<Block> AZURITE_END_ORE = registerBlock("azurite_end_ore",
             (properties) -> new DropExperienceBlock(UniformInt.of(5, 9),
                     properties.strength(7f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<Block> MAGIC_BLOCK = registerBlock("magic_block",
+            properties -> new MagicBlock(properties.strength(2f)
+                    .requiresCorrectToolForDrops().sound(SoundType.DECORATED_POT)));
 
 
 
