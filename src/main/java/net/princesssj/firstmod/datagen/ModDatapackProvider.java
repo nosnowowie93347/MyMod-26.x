@@ -6,6 +6,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.princesssj.firstmod.FirstMod;
+import net.princesssj.firstmod.datagen.villager.ModVillagerTrades;
 
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
@@ -14,9 +15,11 @@ public class ModDatapackProvider extends DatapackBuiltinEntriesProvider {
     public static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
             .add(Registries.PAINTING_VARIANT, ModPaintings::bootstrap)
             .add(Registries.JUKEBOX_SONG, ModJukeboxSongs::bootstrap)
-            .add(Registries.DAMAGE_TYPE, ModDamageTypes::bootstrap);
+            .add(Registries.DAMAGE_TYPE, ModDamageTypes::bootstrap)
+            .add(Registries.VILLAGER_TRADE, ModVillagerTrades::bootstrap);
 
     public ModDatapackProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries, BUILDER, Set.of(FirstMod.MOD_ID));
+        super(output, registries, BUILDER, Set.of(FirstMod
+                .MOD_ID));
     }
 }
