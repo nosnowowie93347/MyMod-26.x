@@ -5,12 +5,16 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.princesssj.firstmod.FirstMod;
+import net.princesssj.firstmod.item.custom.MetalDetectorItem;
 
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(FirstMod.MOD_ID);
 
     public static final DeferredItem<Item> AZURITE = ITEMS.registerSimpleItem("azurite");
     public static final DeferredItem<Item> RAW_AZURITE = ITEMS.registerSimpleItem("raw_azurite");
+
+    public static final DeferredItem<Item> METAL_DETECTOR = ITEMS.registerItem("metal_detector",
+            properties -> new MetalDetectorItem(properties.durability(128)));
 
 
     public static void register(IEventBus eventBus) {

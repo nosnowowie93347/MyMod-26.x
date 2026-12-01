@@ -62,6 +62,15 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy(getHasName(ModBlocks.AZURITE_BLOCK.get()), has(ModBlocks.AZURITE_BLOCK))
                 .group("azurite")
                 .save(output, "firstmod:azurite_from_blaze_powder");
+        shaped(RecipeCategory.MISC, ModItems.METAL_DETECTOR.get())
+                .pattern("  S")
+                .pattern("ASS")
+                .pattern("SSS")
+                .define('S', Items.STICK)
+                .define('A', ModItems.AZURITE.get())
+                .unlockedBy(getHasName(ModItems.AZURITE.get()), has(ModItems.AZURITE))
+                .group("azurite")
+                .save(output);
 
         List<ItemLike> AZURITE_SMELTABLES = List.of(ModItems.RAW_AZURITE, ModBlocks.AZURITE_ORE,
                 ModBlocks.AZURITE_DEEPSLATE_ORE, ModBlocks.AZURITE_NETHER_ORE, ModBlocks.AZURITE_END_ORE);

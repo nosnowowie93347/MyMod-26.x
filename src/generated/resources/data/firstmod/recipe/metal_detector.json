@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "azurite",
+  "key": {
+    "A": "firstmod:azurite",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "  S",
+    "ASS",
+    "SSS"
+  ],
+  "result": {
+    "id": "firstmod:metal_detector"
+  }
+}
