@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "firstmod:block/azurite_slab"
+    },
+    "type=double": {
+      "model": "firstmod:block/azurite_block"
+    },
+    "type=top": {
+      "model": "firstmod:block/azurite_slab_top"
+    }
+  }
+}
