@@ -1,0 +1,33 @@
+{
+  "parent": "firstmod:firstmod/root",
+  "criteria": {
+    "onion": {
+      "conditions": {
+        "location": [
+          {
+            "block": "firstmod:onion_crop",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.firstmod.plant_custom.description"
+    },
+    "icon": {
+      "id": "firstmod:onion"
+    },
+    "title": {
+      "translate": "advancements.firstmod.plant_custom.title"
+    }
+  },
+  "requirements": [
+    [
+      "onion"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

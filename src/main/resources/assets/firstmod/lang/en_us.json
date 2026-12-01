@@ -74,5 +74,14 @@
   "tooltip.firstmod.onion.tooltip": "Tastes like an Onion...",
   "tooltip.firstmod.magic_block.tooltip": "It's quite §9MAGICAL§r",
   "tooltip.firstmod.metal_detector.shift_down": "Discover valuables by clicking on Blocks",
-  "tooltip.firstmod.metal_detector": "Press §eShift§r for more Information"
+  "tooltip.firstmod.metal_detector": "Press §eShift§r for more Information",
+
+  "advancements.firstmod.root.title": "Modded Advancements",
+  "advancements.firstmod.root.description": "These Advancements Are Pretty Cool!",
+
+  "advancements.firstmod.plant_custom.title": "Plant a Custom Plant",
+  "advancements.firstmod.plant_custom.description": "Planting these custom plants is pretty neat!",
+
+  "advancements.firstmod.metal_detector.title": "Detected Valuables",
+  "advancements.firstmod.metal_detector.description": "Try finding valuables with the Metal Detector"
 }

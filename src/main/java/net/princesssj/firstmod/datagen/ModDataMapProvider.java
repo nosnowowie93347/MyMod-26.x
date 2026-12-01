@@ -8,15 +8,7 @@ import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import net.princesssj.firstmod.item.ModItems;
 
 import java.util.concurrent.CompletableFuture;
-
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
-import net.neoforged.neoforge.common.data.DataMapProvider;
 import net.neoforged.neoforge.registries.datamaps.builtin.Compostable;
-import net.neoforged.neoforge.registries.datamaps.builtin.FurnaceFuel;
-import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
-
-import java.util.concurrent.CompletableFuture;
 
 public class ModDataMapProvider extends DataMapProvider {
     public ModDataMapProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
@@ -29,7 +21,7 @@ public class ModDataMapProvider extends DataMapProvider {
                 .add(ModItems.END_FIRE_STARTER.getId(), new FurnaceFuel(4800), false);
 
         builder(NeoForgeDataMaps.COMPOSTABLES)
-                .add(ModItems.ONION_SEEDS.getId(), new Compostable(0.3f), false)
-                .add(ModItems.ONION.getId(), new Compostable(0.5f), false);
+                .add(ModItems.ONION_SEEDS.getId(), new Compostable(0.6f), false)
+                .add(ModItems.ONION.getId(), new Compostable(0.75f), false);
     }
 }

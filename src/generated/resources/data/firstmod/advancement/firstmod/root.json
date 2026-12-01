@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_azurite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "firstmod:azurite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "background": "minecraft:gui/advancements/backgrounds/adventure",
+    "description": {
+      "translate": "advancements.firstmod.root.description"
+    },
+    "icon": {
+      "id": "firstmod:azurite"
+    },
+    "title": {
+      "translate": "advancements.firstmod.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_azurite"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

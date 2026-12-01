@@ -6,6 +6,7 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
+import net.princesssj.firstmod.datagen.ModDamageTypes;
 
 import java.util.List;
 
@@ -21,7 +22,7 @@ public class StinkyEffect extends MobEffect {
 
         for(Entity entity : entities) {
             if(entity instanceof LivingEntity livingEntity) {
-                livingEntity.hurtServer(serverLevel, mob.damageSources().magic(), 0.25f * (amplification + 1));
+                livingEntity.hurtServer(serverLevel, ModDamageTypes.create(serverLevel, ModDamageTypes.STINKY), 0.25f * (amplification + 1));
             }
         }
 
