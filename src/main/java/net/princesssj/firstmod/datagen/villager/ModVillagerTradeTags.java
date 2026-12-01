@@ -18,11 +18,5 @@ public class ModVillagerTradeTags extends VillagerTradesTagsProvider {
         getOrCreateRawBuilder(VillagerTradeTags.FARMER_LEVEL_1)
                 .add(TagEntry.element(ModVillagerTrades.FARMER_1_EMERALD_ONION_SEEDS.identifier()))
                 .add(TagEntry.element(ModVillagerTrades.FARMER_1_DIAMOND_ONION.identifier()));
-        getOrCreateRawBuilder(VillagerTradeTags.FARMER_LEVEL_2)
-                .add(TagEntry.element(ModVillagerTrades.FARMER_2_GOJI_BERRIES_EMERALD.identifier()));
-
-        getOrCreateRawBuilder(VillagerTradeTags.LIBRARIAN_LEVEL_1)
-                .add(TagEntry.element(ModVillagerTrades.LIBRARIAN_1_AZURITE_ENCHANTED.identifier()));
-
     }
 }
