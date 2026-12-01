@@ -7,6 +7,7 @@ import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.princesssj.firstmod.FirstMod;
 import net.princesssj.firstmod.block.ModBlocks;
+import net.princesssj.firstmod.tags.ModTags;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -32,5 +33,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.AZURITE_NETHER_ORE.get());
         tag(Tags.Blocks.NEEDS_NETHERITE_TOOL)
                 .add(ModBlocks.AZURITE_END_ORE.get());
+
+        tag(ModTags.Blocks.METAL_DETECTABLES)
+                .addTag(Tags.Blocks.ORES);
     }
 }

@@ -1,7 +1,6 @@
 package net.princesssj.firstmod.block.custom;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -17,7 +16,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import net.princesssj.firstmod.item.ModItems;
+import net.princesssj.firstmod.tags.ModTags;
 
 public class MagicBlock extends Block {
     public MagicBlock(Properties properties) {
@@ -50,6 +49,6 @@ public class MagicBlock extends Block {
     }
 
     private boolean isValidItem(ItemStack item) {
-        return item.is(Items.IRON_INGOT) || item.is(ModItems.AZURITE) || item.is(Items.REDSTONE);
+        return item.is(ModTags.Items.TRANSFORMABLE_ITEMS);
     }
 }
