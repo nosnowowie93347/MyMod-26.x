@@ -50,6 +50,8 @@
   "painting.firstmod.world.title": "World",
   "painting.firstmod.world.author": "NanoAttack",
 
+  "stat.firstmod.valuables_found": "Valuables Found",
+
   "tooltip.firstmod.onion.tooltip": "Tastes like an Onion...",
   "tooltip.firstmod.magic_block.tooltip": "It's quite §9MAGICAL§r",
   "tooltip.firstmod.metal_detector.shift_down": "Discover valuables by clicking on Blocks",

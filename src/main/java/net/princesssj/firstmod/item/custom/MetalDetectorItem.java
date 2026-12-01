@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.princesssj.firstmod.data.ModDataComponents;
 import net.princesssj.firstmod.item.ModItems;
+import net.princesssj.firstmod.stat.ModStats;
 import net.princesssj.firstmod.tags.ModTags;
 
 import java.util.function.Consumer;
@@ -55,6 +56,7 @@ public class MetalDetectorItem extends Item {
                     spawnFoundParticles(level, positionClicked, blockState);
 
                     addDataToDataTablet(player, positionClicked.below(i));
+                    player.awardStat(ModStats.VALUABLES_FOUND.get(), 1);
 
                     break;
                 }
