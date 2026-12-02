@@ -2,6 +2,8 @@
   "values": [
     "firstmod:azurite_block",
     "firstmod:azurite_door",
-    "firstmod:azurite_trapdoor"
+    "firstmod:azurite_trapdoor",
+    "firstmod:driftwood_log",
+    "firstmod:driftwood_wood"
   ]
 }

@@ -36,7 +36,9 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(ModBlocks.AZURITE_BLOCK.get())
                 .add(ModBlocks.AZURITE_DOOR.get())
-                .add(ModBlocks.AZURITE_TRAPDOOR.get());
+                .add(ModBlocks.AZURITE_TRAPDOOR.get())
+                .add(ModBlocks.DRIFTWOOD_LOG.get())
+                .add(ModBlocks.DRIFTWOOD_WOOD.get());
 
         tag(BlockTags.NEEDS_IRON_TOOL)
                 .add(ModBlocks.AZURITE_DEEPSLATE_ORE.get());
@@ -79,10 +81,13 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.DRIFTWOOD_LEAVES.get());
         tag(BlockTags.PLANKS)
                 .add(ModBlocks.DRIFTWOOD_PLANKS.get());
-//        tag(BlockItemTags.LOGS_THAT_BURN.block())
-//                .add(ModBlocks.DRIFTWOOD_LOG.get())
-//                .add(ModBlocks.DRIFTWOOD_WOOD.get())
-//                .add(ModBlocks.STRIPPED_DRIFTWOOD_LOG.get())
-//                .add(ModBlocks.STRIPPED_DRIFTWOOD_WOOD.get());
+        tag(BlockTags.LOGS_THAT_BURN)
+                .add(ModBlocks.DRIFTWOOD_LOG.get())
+                .add(ModBlocks.DRIFTWOOD_WOOD.get())
+                .add(ModBlocks.STRIPPED_DRIFTWOOD_LOG.get())
+                .add(ModBlocks.STRIPPED_DRIFTWOOD_WOOD.get());
+
+        tag(BlockTags.FLOWER_POTS)
+                .add(ModBlocks.POTTED_DRIFTWOOD_SAPLING.get());
     }
 }

@@ -26,6 +26,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.princesssj.firstmod.FirstMod;
 import net.princesssj.firstmod.block.custom.*;
 import net.princesssj.firstmod.item.ModItems;
+import net.princesssj.firstmod.worldgen.tree.ModTreeGrowers;
 
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -159,10 +160,14 @@ public class ModBlocks {
                 }
             });
 
+    public static final DeferredBlock<Block> DRIFTWOOD_SAPLING = registerBlock("driftwood_sapling",
+            properties -> new SaplingBlock(ModTreeGrowers.DRIFTWOOD, properties.mapColor(MapColor.PLANT)
+                    .noCollision().randomTicks().instabreak().sound(SoundType.GRASS)
+                    .pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<Block> POTTED_DRIFTWOOD_SAPLING = BLOCKS.registerBlock("potted_driftwood_sapling",
+            properties -> new FlowerPotBlock(() -> ((FlowerPotBlock) Blocks.FLOWER_POT), DRIFTWOOD_SAPLING, properties
+                    .instabreak().noOcclusion().pushReaction(PushReaction.DESTROY)));
 
-    public static ResourceKey<Block> getRK(Block block) {
-        return BuiltInRegistries.BLOCK.getResourceKey(block).get();
-    }
 
     private static <T extends Block> void registerBlockItem(String name, DeferredBlock<T> block, Component... components) {
         ModItems.ITEMS.registerItem(name, properties -> new BlockItem(block.get(), properties.useBlockDescriptionPrefix()) {
