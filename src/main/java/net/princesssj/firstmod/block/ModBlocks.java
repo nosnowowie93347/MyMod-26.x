@@ -168,6 +168,9 @@ public class ModBlocks {
             properties -> new FlowerPotBlock(() -> ((FlowerPotBlock) Blocks.FLOWER_POT), DRIFTWOOD_SAPLING, properties
                     .instabreak().noOcclusion().pushReaction(PushReaction.DESTROY)));
 
+    public static final DeferredBlock<Block> KAUPEN_PORTAL = registerBlock("kaupen_portal",
+            properties -> new KaupenPortalBlock(properties.strength(3f)));
+
 
     private static <T extends Block> void registerBlockItem(String name, DeferredBlock<T> block, Component... components) {
         ModItems.ITEMS.registerItem(name, properties -> new BlockItem(block.get(), properties.useBlockDescriptionPrefix()) {

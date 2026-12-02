@@ -3,7 +3,8 @@
   "biomes": [
     "minecraft:plains",
     "minecraft:savanna",
-    "minecraft:flower_forest"
+    "minecraft:flower_forest",
+    "minecraft:snowy_plains"
   ],
   "features": "firstmod:driftwood_placed",
   "step": "vegetal_decoration"

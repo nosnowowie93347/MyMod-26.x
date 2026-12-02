@@ -11,6 +11,7 @@ import net.princesssj.firstmod.datagen.villager.ModVillagerTrades;
 import net.princesssj.firstmod.worldgen.ModBiomeModifiers;
 import net.princesssj.firstmod.worldgen.ModConfiguredFeatures;
 import net.princesssj.firstmod.worldgen.ModPlacedFeatures;
+import net.princesssj.firstmod.worldgen.dimension.ModDimensions;
 
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
@@ -24,7 +25,10 @@ public class ModDatapackProvider extends DatapackBuiltinEntriesProvider {
             .add(Registries.VILLAGER_TRADE, ModVillagerTrades::bootstrap)
             .add(Registries.CONFIGURED_FEATURE, ModConfiguredFeatures::bootstrap)
             .add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap)
-            .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModBiomeModifiers::bootstrap);
+            .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModBiomeModifiers::bootstrap)
+
+            .add(Registries.DIMENSION_TYPE, ModDimensions::bootstrapType)
+            .add(Registries.LEVEL_STEM, ModDimensions::bootstrapStem);
 
     public ModDatapackProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries, BUILDER, Set.of(FirstMod.MOD_ID));
