@@ -38,6 +38,7 @@ public class FirstModDataGen {
         generator.addProvider(true, new ModAdvancements(packOutput, lookupProvider));
 
         generator.addProvider(true, new ModVillagerTradeTags(packOutput, lookupProvider));
+        generator.addProvider(true, new ModGlobalLootModifierProvider(packOutput, lookupProvider));
 
     }
 }
