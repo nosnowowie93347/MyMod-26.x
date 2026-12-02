@@ -33,6 +33,7 @@
   "item.minecraft.lingering_potion.effect.stinky_potion": "Stinky Lingering Potion",
 
   "item.firstmod.dodo_spawn_egg": "Dodo Spawn Egg",
+  "item.firstmod.warturtle_spawn_egg": "Warturtle Spawn Egg",
   
   "block.firstmod.azurite_block": "Block of Azurite",
   "block.firstmod.raw_azurite_block": "Block of Raw Azurite",
@@ -95,6 +96,7 @@
   "tooltip.firstmod.metal_detector": "Press §eShift§r for more Information",
 
   "entity.firstmod.dodo": "Dodo",
+  "entity.firstmod.warturtle": "Warturtle",
 
   "advancements.firstmod.root.title": "Modded Advancements",
   "advancements.firstmod.root.description": "These Advancements Are Pretty Cool!",

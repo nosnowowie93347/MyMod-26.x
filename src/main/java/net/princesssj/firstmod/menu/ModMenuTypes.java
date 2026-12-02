@@ -10,6 +10,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.princesssj.firstmod.FirstMod;
 import net.princesssj.firstmod.menu.custom.CrystallizerMenu;
+import net.princesssj.firstmod.menu.custom.WarturtleMenu;
 
 public class ModMenuTypes {
     public static final DeferredRegister<MenuType<?>> MENU_TYPES =
@@ -17,6 +18,9 @@ public class ModMenuTypes {
 
     public static final DeferredHolder<MenuType<?>, MenuType<CrystallizerMenu>> CRYSTALLIZER_MENU =
             registerMenuType("crystallizer_menu", CrystallizerMenu::new);
+
+    public static final DeferredHolder<MenuType<?>, MenuType<WarturtleMenu>> WARTURTLE_MENU =
+            registerMenuType("warturtle_menu", WarturtleMenu::create);
 
 
     private static <T extends AbstractContainerMenu>DeferredHolder<MenuType<?>, MenuType<T>> registerMenuType(String name,

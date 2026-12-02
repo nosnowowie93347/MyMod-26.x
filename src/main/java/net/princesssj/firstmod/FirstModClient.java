@@ -13,18 +13,19 @@ import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.princesssj.firstmod.entity.ModEntities;
-import net.princesssj.firstmod.entity.client.DodoModel;
-import net.princesssj.firstmod.entity.client.DodoRenderer;
-import net.princesssj.firstmod.entity.client.ModModelLayerLocations;
+import net.princesssj.firstmod.entity.client.*;
 import net.princesssj.firstmod.menu.ModMenuTypes;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 import net.princesssj.firstmod.item.ModItems;
 import net.princesssj.firstmod.menu.ModMenuTypes;
-import net.princesssj.firstmod.menu.custom.CrystallizerMenu;
+ import net.princesssj.firstmod.menu.custom.CrystallizerMenu;
 import net.princesssj.firstmod.menu.custom.CrystallizerScreen;
+import net.princesssj.firstmod.menu.custom.WarturtleScreen;
+import net.princesssj.firstmod.menu.custom.WarturtleMenu;
 
 
+import static net.princesssj.firstmod.menu.ModMenuTypes.WARTURTLE_MENU;
 import static net.princesssj.firstmod.menu.ModMenuTypes.CRYSTALLIZER_MENU;
 
 // This class will not load on dedicated servers. Accessing client side code from here is safe.
@@ -41,6 +42,7 @@ public class FirstModClient {
     @SubscribeEvent
     public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(ModModelLayerLocations.DODO, DodoModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayerLocations.WARTURTLE, WarturtleModel::createBodyLayer);
     }
 
     @SubscribeEvent
@@ -50,6 +52,7 @@ public class FirstModClient {
         FirstMod.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
 
         EntityRenderers.register(ModEntities.DODO.get(), DodoRenderer::new);
+        EntityRenderers.register(ModEntities.WARTURTLE.get(), WarturtleRenderer::new);
     }
 
     @SubscribeEvent
@@ -71,5 +74,6 @@ public class FirstModClient {
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(CRYSTALLIZER_MENU.get(), CrystallizerScreen::new);
+        event.register(WARTURTLE_MENU.get(), WarturtleScreen::new);
     }
 }
