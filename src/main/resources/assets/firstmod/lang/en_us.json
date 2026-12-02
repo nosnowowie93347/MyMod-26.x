@@ -31,6 +31,8 @@
   "item.minecraft.potion.effect.stinky_potion": "Stinky Potion",
   "item.minecraft.splash_potion.effect.stinky_potion": "Stinky Splash Potion",
   "item.minecraft.lingering_potion.effect.stinky_potion": "Stinky Lingering Potion",
+
+  "item.firstmod.dodo_spawn_egg": "Dodo Spawn Egg",
   
   "block.firstmod.azurite_block": "Block of Azurite",
   "block.firstmod.raw_azurite_block": "Block of Raw Azurite",
@@ -91,6 +93,8 @@
   "tooltip.firstmod.magic_block.tooltip": "It's quite §9MAGICAL§r",
   "tooltip.firstmod.metal_detector.shift_down": "Discover valuables by clicking on Blocks",
   "tooltip.firstmod.metal_detector": "Press §eShift§r for more Information",
+
+  "entity.firstmod.dodo": "Dodo",
 
   "advancements.firstmod.root.title": "Modded Advancements",
   "advancements.firstmod.root.description": "These Advancements Are Pretty Cool!",

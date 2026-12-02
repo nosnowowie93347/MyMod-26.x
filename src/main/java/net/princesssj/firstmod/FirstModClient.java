@@ -1,6 +1,7 @@
 package net.princesssj.firstmod;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -11,6 +12,10 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.princesssj.firstmod.entity.ModEntities;
+import net.princesssj.firstmod.entity.client.DodoModel;
+import net.princesssj.firstmod.entity.client.DodoRenderer;
+import net.princesssj.firstmod.entity.client.ModModelLayerLocations;
 import net.princesssj.firstmod.menu.ModMenuTypes;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
@@ -33,12 +38,18 @@ public class FirstModClient {
         // Do not forget to add translations for your config options to the en_us.json file.
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
     }
+    @SubscribeEvent
+    public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(ModModelLayerLocations.DODO, DodoModel::createBodyLayer);
+    }
 
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
         // Some client setup code
         FirstMod.LOGGER.info("HELLO FROM CLIENT SETUP");
         FirstMod.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
+
+        EntityRenderers.register(ModEntities.DODO.get(), DodoRenderer::new);
     }
 
     @SubscribeEvent

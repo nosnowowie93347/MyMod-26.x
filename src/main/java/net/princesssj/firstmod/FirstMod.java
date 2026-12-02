@@ -4,6 +4,7 @@ import net.princesssj.firstmod.block.ModBlocks;
 import net.princesssj.firstmod.block.entity.ModBlockEntities;
 import net.princesssj.firstmod.data.ModDataComponents;
 import net.princesssj.firstmod.effect.ModEffects;
+import net.princesssj.firstmod.entity.ModEntities;
 import net.princesssj.firstmod.item.ModItems;
 import net.princesssj.firstmod.menu.ModMenuTypes;
 import net.princesssj.firstmod.potion.ModPotions;
@@ -53,6 +54,8 @@ public class FirstMod {
         ModMenuTypes.register(modEventBus);
 
         ModRecipes.register(modEventBus);
+
+        ModEntities.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (FirstMod) to respond directly to events.
