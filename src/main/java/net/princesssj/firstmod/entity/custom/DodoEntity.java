@@ -1,12 +1,15 @@
 package net.princesssj.firstmod.entity.custom;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -23,7 +26,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.princesssj.firstmod.entity.ModEntities;
 import net.princesssj.firstmod.entity.variant.DodoVariant;
+import net.princesssj.firstmod.item.ModItems;
 import org.jspecify.annotations.Nullable;
 
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -45,14 +50,14 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
-public class DodoEntity extends PathfinderMob {
+public class DodoEntity extends Animal {
     private static final EntityDataAccessor<Integer> VARIANT =
             SynchedEntityData.defineId(DodoEntity.class, EntityDataSerializers.INT);
 
     public final AnimationState idleAnimationState = new AnimationState();
     private int idleAnimationTimeout = 0;
 
-    public DodoEntity(EntityType<? extends PathfinderMob> type, Level level) {
+    public DodoEntity(EntityType<? extends Animal> type, Level level) {
         super(type, level);
     }
 
@@ -61,10 +66,13 @@ public class DodoEntity extends PathfinderMob {
         goalSelector.addGoal(0, new FloatGoal(this));
 
         goalSelector.addGoal(1, new PanicGoal(this, 2d));
+        goalSelector.addGoal(2, new BreedGoal(this, 1.25d));
 
-        goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 1d));
-        goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 7f));
-        goalSelector.addGoal(4, new RandomLookAroundGoal(this));
+        goalSelector.addGoal(3, new FollowParentGoal(this, 1.25d));
+
+        goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, 1d));
+        goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 7f));
+        goalSelector.addGoal(6, new RandomLookAroundGoal(this));
     }
 
     // ANIMATIONS
@@ -126,6 +134,11 @@ public class DodoEntity extends PathfinderMob {
     }
 
     @Override
+    public boolean isFood(ItemStack itemStack) {
+        return itemStack.is(ModItems.ONION);
+    }
+
+    @Override
     public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
                                                   EntitySpawnReason spawnReason, @Nullable SpawnGroupData groupData) {
         DodoVariant variant = Util.getRandom(DodoVariant.values(), this.random);
@@ -147,5 +160,12 @@ public class DodoEntity extends PathfinderMob {
     @Override
     protected @Nullable SoundEvent getHurtSound(DamageSource source) {
         return SoundEvents.PARROT_HURT;
+    }
+
+    @Override
+    public @Nullable AgeableMob getBreedOffspring(ServerLevel level, AgeableMob partner) {
+        DodoEntity baby = ModEntities.DODO.get().create(level, EntitySpawnReason.BREEDING);
+        baby.setVariant(Util.getRandom(DodoVariant.values(), this.random));
+        return baby;
     }
 }
