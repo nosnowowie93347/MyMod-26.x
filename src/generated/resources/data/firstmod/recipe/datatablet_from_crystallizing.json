@@ -1,0 +1,7 @@
+{
+  "type": "firstmod:crystallizing",
+  "ingredient": "minecraft:redstone",
+  "result": {
+    "id": "firstmod:data_tablet"
+  }
+}

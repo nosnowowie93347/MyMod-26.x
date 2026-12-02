@@ -1,0 +1,8 @@
+{
+  "type": "firstmod:crystallizing",
+  "ingredient": "firstmod:raw_azurite",
+  "result": {
+    "count": 3,
+    "id": "firstmod:azurite"
+  }
+}

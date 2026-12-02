@@ -11,8 +11,10 @@ import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Blocks;
 import net.princesssj.firstmod.FirstMod;
 import net.princesssj.firstmod.block.ModBlocks;
+import net.princesssj.firstmod.datagen.recipe.CrystallizerRecipeBuilder;
 import net.princesssj.firstmod.item.ModItems;
 
 import java.util.List;
@@ -46,6 +48,15 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("AAA")
                 .pattern("AAA")
                 .define('A', ModItems.AZURITE.get())
+                .unlockedBy(getHasName(ModItems.AZURITE.get()), has(ModItems.AZURITE))
+                .group("azurite")
+                .save(output);
+
+        shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CRYSTALLIZER.get())
+                .pattern("AAA")
+                .pattern("AAA")
+                .pattern("AAA")
+                .define('A', ModBlocks.AZURITE_BLOCK.get())
                 .unlockedBy(getHasName(ModItems.AZURITE.get()), has(ModItems.AZURITE))
                 .group("azurite")
                 .save(output);
@@ -202,6 +213,21 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy(getHasName(ModItems.AZURITE.get()), has(ModItems.AZURITE))
                 .group("azurite")
                 .save(output);
+
+        CrystallizerRecipeBuilder.crystallizerRecipe(RecipeCategory.MISC, Ingredient.of(Items.STICK), Items.END_ROD, 2)
+                .unlockedBy(getHasName(Items.STICK), has(Items.STICK))
+                .save(output, "firstmod:end_rod_from_crystallizing");
+
+        CrystallizerRecipeBuilder.crystallizerRecipe(RecipeCategory.MISC, Ingredient.of(Blocks.DIRT), Items.NETHER_STAR)
+                .unlockedBy(getHasName(Blocks.DIRT), has(Blocks.DIRT))
+                .save(output, "firstmod:nether_star_from_crystallizing");
+        CrystallizerRecipeBuilder.crystallizerRecipe(RecipeCategory.MISC, Ingredient.of(ModItems.RAW_AZURITE), ModItems.AZURITE, 3)
+                .unlockedBy(getHasName(ModItems.RAW_AZURITE), has(ModItems.RAW_AZURITE))
+                .save(output, "firstmod:azurite_from_crystallizing");
+
+        CrystallizerRecipeBuilder.crystallizerRecipe(RecipeCategory.MISC, Ingredient.of(Items.REDSTONE), ModItems.DATA_TABLET)
+                .unlockedBy(getHasName(Items.REDSTONE), has(Items.REDSTONE))
+                .save(output, "firstmod:datatablet_from_crystallizing");
 
     }
 
