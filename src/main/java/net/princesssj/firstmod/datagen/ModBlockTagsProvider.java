@@ -74,5 +74,15 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         tag(BlockTags.CROPS)
                 .add(ModBlocks.ONION_CROP.get());
+
+        tag(BlockTags.LEAVES)
+                .add(ModBlocks.DRIFTWOOD_LEAVES.get());
+        tag(BlockTags.PLANKS)
+                .add(ModBlocks.DRIFTWOOD_PLANKS.get());
+//        tag(BlockItemTags.LOGS_THAT_BURN.block())
+//                .add(ModBlocks.DRIFTWOOD_LOG.get())
+//                .add(ModBlocks.DRIFTWOOD_WOOD.get())
+//                .add(ModBlocks.STRIPPED_DRIFTWOOD_LOG.get())
+//                .add(ModBlocks.STRIPPED_DRIFTWOOD_WOOD.get());
     }
 }

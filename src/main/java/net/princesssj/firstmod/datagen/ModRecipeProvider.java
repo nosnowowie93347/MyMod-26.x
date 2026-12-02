@@ -16,6 +16,7 @@ import net.princesssj.firstmod.FirstMod;
 import net.princesssj.firstmod.block.ModBlocks;
 import net.princesssj.firstmod.datagen.recipe.CrystallizerRecipeBuilder;
 import net.princesssj.firstmod.item.ModItems;
+import net.princesssj.firstmod.tags.ModTags;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -228,6 +229,10 @@ public class ModRecipeProvider extends RecipeProvider {
         CrystallizerRecipeBuilder.crystallizerRecipe(RecipeCategory.MISC, Ingredient.of(Items.REDSTONE), ModItems.DATA_TABLET)
                 .unlockedBy(getHasName(Items.REDSTONE), has(Items.REDSTONE))
                 .save(output, "firstmod:datatablet_from_crystallizing");
+
+        woodFromLogs(ModBlocks.DRIFTWOOD_WOOD, ModBlocks.DRIFTWOOD_LOG);
+        woodFromLogs(ModBlocks.STRIPPED_DRIFTWOOD_LOG, ModBlocks.STRIPPED_DRIFTWOOD_LOG);
+        planksFromLog(ModBlocks.DRIFTWOOD_PLANKS, ModTags.Items.DRIFTWOOD_LOGS, 4);
 
     }
 

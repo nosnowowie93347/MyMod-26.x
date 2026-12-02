@@ -25,6 +25,7 @@ public class ModTags {
         public static final TagKey<Item> TRANSFORMABLE_ITEMS = createTag("transformable_items");
 
         public static final TagKey<Item> AZURITE_REPAIRABLE = createTag("azurite_repairable");
+        public static final TagKey<Item> DRIFTWOOD_LOGS = createTag("driftwood_logs");
 
         private static TagKey<Item> createTag(String name) {
             return ItemTags.create(Identifier.fromNamespaceAndPath(FirstMod.MOD_ID, name));

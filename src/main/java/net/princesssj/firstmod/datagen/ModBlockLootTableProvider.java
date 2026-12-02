@@ -62,6 +62,14 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                 ModItems.ONION.get(), ModItems.ONION_SEEDS.get(), LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.ONION_CROP.get())
                         .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(OnionCropBlock.AGE, 3))));
 
+        dropSelf(ModBlocks.DRIFTWOOD_LOG.get());
+        dropSelf(ModBlocks.DRIFTWOOD_WOOD.get());
+        dropSelf(ModBlocks.STRIPPED_DRIFTWOOD_LOG.get());
+        dropSelf(ModBlocks.STRIPPED_DRIFTWOOD_WOOD.get());
+        dropSelf(ModBlocks.DRIFTWOOD_PLANKS.get());
+        // NOTE: CHANGE LEAVES TO SAPLING ONCE SAPLING IS ADDED!
+        add(ModBlocks.DRIFTWOOD_LEAVES.get(), block -> createLeavesDrops(block, ModBlocks.DRIFTWOOD_LEAVES.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+
     }
 
     protected LootTable.Builder createMultipleOreDrops(Block block, Item item, float minDrops, float maxDrops) {

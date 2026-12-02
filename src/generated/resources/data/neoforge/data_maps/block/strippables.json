@@ -1,0 +1,10 @@
+{
+  "values": {
+    "firstmod:driftwood_log": {
+      "stripped_block": "firstmod:stripped_driftwood_log"
+    },
+    "firstmod:driftwood_wood": {
+      "stripped_block": "firstmod:stripped_driftwood_wood"
+    }
+  }
+}

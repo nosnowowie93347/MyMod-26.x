@@ -54,6 +54,13 @@
 
   "block.firstmod.onion_crop": "Onion Crop",
 
+  "block.firstmod.driftwood_log": "Driftwood Log",
+  "block.firstmod.driftwood_planks": "Driftwood Planks",
+  "block.firstmod.driftwood_wood": "Driftwood Wood",
+  "block.firstmod.stripped_driftwood_log": "Stripped Driftwood Log",
+  "block.firstmod.stripped_driftwood_wood": "Stripped Driftwood Wood",
+  "block.firstmod.driftwood_leaves": "Driftwood Leaves",
+
   "painting.firstmod.shrimp.title": "Shrimp",
   "painting.firstmod.shrimp.author": "NanoAttack",
   "painting.firstmod.saw_them.title": "Saw Them",

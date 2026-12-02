@@ -6,6 +6,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;
 import net.princesssj.firstmod.FirstMod;
+import net.princesssj.firstmod.block.ModBlocks;
 import net.princesssj.firstmod.item.ModItems;
 import net.princesssj.firstmod.tags.ModTags;
 
@@ -42,5 +43,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.BOW_ENCHANTABLE).add(ModItems.AZURITE_BOW.get());
 
         tag(ItemTags.CREEPER_DROP_MUSIC_DISCS).add(ModItems.BAR_BRAWL_MUSIC_DISC.get());
+
+
     }
 }
