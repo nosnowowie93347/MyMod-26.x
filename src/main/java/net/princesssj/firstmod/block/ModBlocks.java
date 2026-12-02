@@ -18,6 +18,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.princesssj.firstmod.FirstMod;
 import net.princesssj.firstmod.block.custom.AzuriteLampBlock;
+import net.princesssj.firstmod.block.custom.CrystallizerBlock;
 import net.princesssj.firstmod.block.custom.MagicBlock;
 import net.princesssj.firstmod.block.custom.OnionCropBlock;
 import net.princesssj.firstmod.item.ModItems;
@@ -92,6 +93,9 @@ public class ModBlocks {
     public static final DeferredBlock<Block> ONION_CROP = BLOCKS.registerBlock("onion_crop",
             properties -> new OnionCropBlock(properties.randomTicks().sound(SoundType.CROP)
                     .instabreak().noCollision().pushReaction(PushReaction.DESTROY)));
+
+    public static final DeferredBlock<Block> CRYSTALLIZER = registerBlock("crystallizer",
+            properties -> new CrystallizerBlock(properties.strength(2F).requiresCorrectToolForDrops()));
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Function<BlockBehaviour.Properties, T> function, Component... components) {
         DeferredBlock<T> toReturn = BLOCKS.registerBlock(name, function);

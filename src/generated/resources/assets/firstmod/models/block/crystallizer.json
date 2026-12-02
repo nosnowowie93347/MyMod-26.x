@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "bottom": "firstmod:block/crystallizer_bottom",
+    "front": "firstmod:block/crystallizer_front",
+    "side": "firstmod:block/crystallizer_side",
+    "top": "firstmod:block/crystallizer_top"
+  }
+}

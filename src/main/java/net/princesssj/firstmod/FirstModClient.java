@@ -1,16 +1,26 @@
 package net.princesssj.firstmod;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
+import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.princesssj.firstmod.menu.ModMenuTypes;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+
 import net.princesssj.firstmod.item.ModItems;
+import net.princesssj.firstmod.menu.ModMenuTypes;
+import net.princesssj.firstmod.menu.custom.CrystallizerMenu;
+import net.princesssj.firstmod.menu.custom.CrystallizerScreen;
+
+
+import static net.princesssj.firstmod.menu.ModMenuTypes.CRYSTALLIZER_MENU;
 
 // This class will not load on dedicated servers. Accessing client side code from here is safe.
 @Mod(value = FirstMod.MOD_ID, dist = Dist.CLIENT)
@@ -45,5 +55,10 @@ public class FirstModClient {
             fovModifier *= 1f - deltaTicks * 0.15f;
             event.setNewFovModifier(fovModifier);
         }
+    }
+
+    @SubscribeEvent
+    public static void registerScreens(RegisterMenuScreensEvent event) {
+        event.register(CRYSTALLIZER_MENU.get(), CrystallizerScreen::new);
     }
 }

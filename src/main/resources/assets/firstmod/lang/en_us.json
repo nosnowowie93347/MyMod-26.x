@@ -50,6 +50,7 @@
   "block.firstmod.azurite_trapdoor": "Azurite Trapdoor",
 
   "block.firstmod.azurite_lamp": "Azurite Lamp",
+  "block.firstmod.crystallizer": "Crystallizer",
 
   "block.firstmod.onion_crop": "Onion Crop",
 
@@ -66,6 +67,9 @@
 
   "effect.firstmod.stinky": "Stinky",
   "effect.firstmod.stinky.description": "Causes entities around you to take damage",
+
+  "death.attack.stinky": "%s was stinkied to death!",
+  "death.attack.stinky.player": "%s was stinkied to death trying to outrun %s",
 
   "sounds.firstmod.valuables_found": "Found Valuables",
   "sounds.firstmod.valuables_not_found": "Did not find Valuables",
