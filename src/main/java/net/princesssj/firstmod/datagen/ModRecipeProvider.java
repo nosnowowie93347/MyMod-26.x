@@ -237,6 +237,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output);
 
         CrystallizerRecipeBuilder.crystallizerRecipe(RecipeCategory.MISC, Ingredient.of(Items.STICK), Items.END_ROD, 2)
+                .energyCost(350)
                 .unlockedBy(getHasName(Items.STICK), has(Items.STICK))
                 .save(output, "firstmod:end_rod_from_crystallizing");
 
