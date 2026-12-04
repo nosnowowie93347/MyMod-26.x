@@ -72,6 +72,7 @@ public class FirstModClient {
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(CRYSTALLIZER_MENU.get(), CrystallizerScreen::new);
         event.register(ModMenuTypes.COAL_GENERATOR_MENU.get(), CoalGeneratorScreen::new);
+        event.register(ModMenuTypes.MATRIX_CONTROLLER_MENU.get(), MatrixControllerScreen::new);
         event.register(WARTURTLE_MENU.get(), WarturtleScreen::new);
     }
 }

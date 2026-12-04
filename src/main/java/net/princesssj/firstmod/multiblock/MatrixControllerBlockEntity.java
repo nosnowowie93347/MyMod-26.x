@@ -6,16 +6,26 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.MenuProvider;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.princesssj.firstmod.block.entity.ModBlockEntities; // adjust to wherever yours lives
 import net.princesssj.firstmod.energy.LongEnergyStorage;
 import org.jetbrains.annotations.Nullable;
+// Add these imports to MatrixControllerBlockEntity.java
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
+import net.princesssj.firstmod.menu.custom.MatrixControllerMenu;
+
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class MatrixControllerBlockEntity extends BlockEntity {
+public class MatrixControllerBlockEntity extends BlockEntity implements MenuProvider {
+
     /** FE stored per energy cell. */
     public static final long CELL_CAPACITY = 4_000_000_000L;
     /** FE/t (in and out, each) per energy provider. */
@@ -71,6 +81,44 @@ public class MatrixControllerBlockEntity extends BlockEntity {
         // energy is clamped only if it re-forms with fewer cells.
         setChanged();
     }
+
+    private final ContainerData data = new ContainerData() {
+        @Override
+        public int get(int index) {
+            long energy = storage.getAmountAsLong();
+            long capacity = storage.getCapacityAsLong();
+            long maxTransfer = storage.getLongMaxTransfer();
+            BlockPos size = structure.formed()
+                    ? structure.max().subtract(structure.min()).offset(1, 1, 1)
+                    : BlockPos.ZERO;
+
+            return switch (index) {
+                case 0 -> (int) (energy & 0xFFFFFFFFL);
+                case 1 -> (int) (energy >>> 32);
+                case 2 -> (int) (capacity & 0xFFFFFFFFL);
+                case 3 -> (int) (capacity >>> 32);
+                case 4 -> (int) (maxTransfer & 0xFFFFFFFFL);
+                case 5 -> (int) (maxTransfer >>> 32);
+                case 6 -> structure.formed() ? 1 : 0;
+                case 7 -> structure.cells();
+                case 8 -> structure.providers();
+                case 9 -> size.getX();
+                case 10 -> size.getY();
+                case 11 -> size.getZ();
+                default -> 0;
+            };
+        }
+
+        @Override
+        public void set(int index, int value) {
+            // Client-side values are read directly from the menu's SimpleContainerData
+        }
+
+        @Override
+        public int getCount() {
+            return 12;
+        }
+    };
 
     private static long multiplySaturated(long a, long b) {
         try {
@@ -165,5 +213,15 @@ public class MatrixControllerBlockEntity extends BlockEntity {
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         storage.deserialize(input);
+    }
+
+    @Override
+    public Component getDisplayName() {
+        return Component.translatable("block.firstmod.matrix_controller");
+    }
+
+    @Override
+    public @Nullable AbstractContainerMenu createMenu(int containerId, Inventory playerInventory, Player player) {
+        return new MatrixControllerMenu(containerId, playerInventory, this, this.data);
     }
 }

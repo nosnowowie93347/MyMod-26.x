@@ -11,6 +11,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.princesssj.firstmod.FirstMod;
 import net.princesssj.firstmod.menu.custom.CoalGeneratorMenu;
 import net.princesssj.firstmod.menu.custom.CrystallizerMenu;
+import net.princesssj.firstmod.menu.custom.MatrixControllerMenu;
 import net.princesssj.firstmod.menu.custom.WarturtleMenu;
 
 public class ModMenuTypes {
@@ -21,6 +22,8 @@ public class ModMenuTypes {
             registerMenuType("crystallizer_menu", CrystallizerMenu::new);
     public static final DeferredHolder<MenuType<?>, MenuType<CoalGeneratorMenu>> COAL_GENERATOR_MENU =
             registerMenuType("coal_generator_menu", CoalGeneratorMenu::new);
+    public static final DeferredHolder<MenuType<?>, MenuType<MatrixControllerMenu>> MATRIX_CONTROLLER_MENU =
+            registerMenuType("matrix_controller_menu", MatrixControllerMenu::new);
 
 
     public static final DeferredHolder<MenuType<?>, MenuType<WarturtleMenu>> WARTURTLE_MENU =

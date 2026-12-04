@@ -12,16 +12,13 @@ import java.util.List;
 import java.util.Optional;
 
 public class CoalGeneratorScreen extends AbstractContainerScreen<CoalGeneratorMenu> {
-    // Reuses the standard 176x166 container panel background
     private static final Identifier GUI_TEXTURE =
             Identifier.fromNamespaceAndPath(FirstMod.MOD_ID, "textures/gui/coal_generator/coal_generator_gui.png");
-    private static final Identifier LIT_PROGRESS_SPRITE =
-            Identifier.withDefaultNamespace("container/furnace/lit_progress");
 
-    private static final int ENERGY_BAR_X = 152;
-    private static final int ENERGY_BAR_Y = 18;
-    private static final int ENERGY_BAR_WIDTH = 12;
-    private static final int ENERGY_BAR_HEIGHT = 50;
+    private static final int ENERGY_BAR_X = 151;
+    private static final int ENERGY_BAR_Y = 14;
+    private static final int ENERGY_BAR_WIDTH = 14;
+    private static final int ENERGY_BAR_HEIGHT = 52;
 
     public CoalGeneratorScreen(CoalGeneratorMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -50,37 +47,30 @@ public class CoalGeneratorScreen extends AbstractContainerScreen<CoalGeneratorMe
             int flameHeight = 14;
             int scaled = menu.getScaledBurnProgress(flameHeight);
             if (scaled > 0) {
-                graphics.blitSprite(
+                int offset = flameHeight - scaled;
+                graphics.blit(
                         RenderPipelines.GUI_TEXTURED,
-                        LIT_PROGRESS_SPRITE,
-                        14, flameHeight,
-                        0, flameHeight - scaled,
-                        x + 81, y + 26 + (flameHeight - scaled),
-                        14, scaled
+                        GUI_TEXTURE,
+                        x + 81, y + 53 + offset,
+                        176, offset,
+                        14, scaled,
+                        256, 256
                 );
             }
         }
     }
 
     private void renderEnergyBar(GuiGraphicsExtractor graphics, int x, int y) {
-        int barX = x + ENERGY_BAR_X;
-        int barY = y + ENERGY_BAR_Y;
-
-        graphics.fill(barX - 1, barY - 1, barX + ENERGY_BAR_WIDTH + 1, barY, 0xFF373737);
-        graphics.fill(barX - 1, barY, barX, barY + ENERGY_BAR_HEIGHT + 1, 0xFF373737);
-        graphics.fill(barX, barY + ENERGY_BAR_HEIGHT, barX + ENERGY_BAR_WIDTH + 1, barY + ENERGY_BAR_HEIGHT + 1, 0xFFFFFFFF);
-        graphics.fill(barX + ENERGY_BAR_WIDTH, barY, barX + ENERGY_BAR_WIDTH + 1, barY + ENERGY_BAR_HEIGHT, 0xFFFFFFFF);
-        graphics.fill(barX, barY, barX + ENERGY_BAR_WIDTH, barY + ENERGY_BAR_HEIGHT, 0xFF222222);
-
         int scaledHeight = menu.getScaledEnergyProgress(ENERGY_BAR_HEIGHT);
         if (scaledHeight > 0) {
-            graphics.fillGradient(
-                    barX,
-                    barY + (ENERGY_BAR_HEIGHT - scaledHeight),
-                    barX + ENERGY_BAR_WIDTH,
-                    barY + ENERGY_BAR_HEIGHT,
-                    0xFFFF5500,
-                    0xFFAA0000
+            int offset = ENERGY_BAR_HEIGHT - scaledHeight;
+            graphics.blit(
+                    RenderPipelines.GUI_TEXTURED,
+                    GUI_TEXTURE,
+                    x + ENERGY_BAR_X, y + ENERGY_BAR_Y + offset,
+                    176, 14 + offset,
+                    ENERGY_BAR_WIDTH, scaledHeight,
+                    256, 256
             );
         }
     }

@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -55,12 +56,16 @@ public class MatrixControllerBlock extends BaseEntityBlock implements MatrixPart
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel && level.getBlockEntity(pos) instanceof MatrixControllerBlockEntity controller) {
-            for (Component line : controller.getStatusLines()) {
-                player.sendSystemMessage(line);
+            if (!controller.isFormed()) {
+                for (Component line : controller.getStatusLines()) {
+                    player.sendSystemMessage(line);
+                }
             }
+            player.openMenu((MenuProvider) controller, pos);
         }
         return InteractionResult.SUCCESS;
     }
+
 
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {

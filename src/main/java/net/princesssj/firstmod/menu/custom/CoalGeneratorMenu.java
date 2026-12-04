@@ -38,12 +38,14 @@ public class CoalGeneratorMenu extends AbstractContainerMenu {
         addPlayerHotbar(inv);
 
         // Fuel slot centered at (80, 44)
-        this.addSlot(new ResourceHandlerSlot(handler, handler::set, 0, 80, 44) {
+        // Fuel slot centered at (80, 49)
+        this.addSlot(new ResourceHandlerSlot(handler, handler::set, 0, 80, 35) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return level.fuelValues().burnDuration(stack) > 0;
             }
         });
+
 
         addDataSlots(data);
     }
