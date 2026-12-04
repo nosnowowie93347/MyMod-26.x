@@ -23,13 +23,15 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.princesssj.firstmod.block.custom.CrystallizerBlock;
 import net.princesssj.firstmod.block.entity.ModBlockEntities;
-import net.princesssj.firstmod.item.ModItems;
 import net.princesssj.firstmod.menu.custom.CrystallizerMenu;
 import net.princesssj.firstmod.recipe.ModRecipes;
 import net.princesssj.firstmod.recipe.custom.CrystallizerRecipe;
@@ -39,7 +41,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.Optional;
 
 public class CrystallizerBlockEntity extends BlockEntity implements MenuProvider {
-    public final ItemStacksResourceHandler inventory = new ItemStacksResourceHandler(2) {
+    public final ItemStacksResourceHandler inventory = new ItemStacksResourceHandler(3) {
         @Override
         protected void onContentsChanged(int index, ItemStack previousContents) {
             super.onContentsChanged(index, previousContents);
@@ -49,7 +51,21 @@ public class CrystallizerBlockEntity extends BlockEntity implements MenuProvider
 
     private static final int INPUT_SLOT = 0;
     private static final int OUTPUT_SLOT = 1;
+    private static final int BATTERY_SLOT = 2;
+    private int getCurrentEnergyCost() {
+        return getCurrentRecipe()
+                .map(holder -> holder.value().energyCost())
+                .orElse(40);
+    }
 
+    // 10,000 FE capacity, 500 FE/t max insert, 0 FE/t max extract (machines don't output power)
+    public final SimpleEnergyHandler energyStorage = new SimpleEnergyHandler(10000, 500, 0) {
+        @Override
+        protected void onEnergyChanged(int previousAmount) {
+            super.onEnergyChanged(previousAmount);
+            CrystallizerBlockEntity.this.setChanged();
+        }
+    };
     private final ContainerData data;
     private int progress = 0;
     private int maxProgress = 72;
@@ -62,6 +78,8 @@ public class CrystallizerBlockEntity extends BlockEntity implements MenuProvider
                 return switch (dataId) {
                     case 0 -> CrystallizerBlockEntity.this.progress;
                     case 1 -> CrystallizerBlockEntity.this.maxProgress;
+                    case 2 -> CrystallizerBlockEntity.this.energyStorage.getAmountAsInt();
+                    case 3 -> CrystallizerBlockEntity.this.energyStorage.getCapacityAsInt();
                     default -> 0;
                 };
             }
@@ -69,14 +87,15 @@ public class CrystallizerBlockEntity extends BlockEntity implements MenuProvider
             @Override
             public void set(int dataId, int value) {
                 switch (dataId) {
-                    case 0: CrystallizerBlockEntity.this.progress = value;
-                    case 1: CrystallizerBlockEntity.this.maxProgress = value;
+                    case 0 -> CrystallizerBlockEntity.this.progress = value;
+                    case 1 -> CrystallizerBlockEntity.this.maxProgress = value;
+                    case 2 -> CrystallizerBlockEntity.this.energyStorage.set(value);
                 }
             }
 
             @Override
             public int getCount() {
-                return 2;
+                return 4;
             }
         };
     }
@@ -98,6 +117,7 @@ public class CrystallizerBlockEntity extends BlockEntity implements MenuProvider
         output.putInt("crystallizer.max_progress", maxProgress);
 
         output.putChild("inventory", inventory);
+        output.putChild("energy", energyStorage);
     }
 
     @Override
@@ -107,6 +127,7 @@ public class CrystallizerBlockEntity extends BlockEntity implements MenuProvider
         maxProgress = input.getIntOr("crystallizer.max_progress", 72);
 
         input.child("inventory").ifPresent(inventory::deserialize);
+        input.child("energy").ifPresent(energyStorage::deserialize);
     }
 
     public void drops() {
@@ -119,12 +140,15 @@ public class CrystallizerBlockEntity extends BlockEntity implements MenuProvider
     }
 
     public void tick(Level level, BlockPos pos, BlockState state) {
-        if(hasRecipe() && isOutputSlotEmptyOrReceivable()) {
+        chargeFromBatterySlot();
+
+        if (hasRecipe() && isOutputSlotEmptyOrReceivable() && hasEnoughEnergy()) {
             increaseCraftingProgress();
+            extractEnergy();
             setChanged(level, pos, state);
             level.setBlockAndUpdate(pos, state.setValue(CrystallizerBlock.LIT, true));
 
-            if(hasCraftingFinished()) {
+            if (hasCraftingFinished()) {
                 craftItem();
                 resetProgress();
             }
@@ -134,11 +158,48 @@ public class CrystallizerBlockEntity extends BlockEntity implements MenuProvider
         }
     }
 
+    private void chargeFromBatterySlot() {
+        if (inventory.getResource(BATTERY_SLOT).isEmpty()) {
+            return;
+        }
+
+        int spaceAvailable = energyStorage.getCapacityAsInt() - energyStorage.getAmountAsInt();
+        if (spaceAvailable <= 0) {
+            return;
+        }
+
+        // Wrap slot 2 in ItemAccess so NeoForge can mutate/update the item stack when FE is extracted
+        ItemAccess batteryAccess = ItemAccess.forHandlerIndex(inventory, BATTERY_SLOT);
+        EnergyHandler itemEnergy = batteryAccess.getCapability(Capabilities.Energy.ITEM);
+
+        if (itemEnergy != null) {
+            int maxTransfer = Math.min(spaceAvailable, 500);
+            try (Transaction transaction = Transaction.openRoot()) {
+                int extracted = itemEnergy.extract(maxTransfer, transaction);
+                if (extracted > 0) {
+                    int accepted = energyStorage.insert(extracted, transaction);
+                    if (accepted == extracted) {
+                        transaction.commit();
+                    }
+                }
+            }
+        }
+    }
+
+
+    private boolean hasEnoughEnergy() {
+        return energyStorage.getAmountAsInt() >= getCurrentEnergyCost();
+    }
+
+    private void extractEnergy() {
+        energyStorage.set(energyStorage.getAmountAsInt() - getCurrentEnergyCost());
+    }
+
     private void craftItem() {
         Optional<RecipeHolder<CrystallizerRecipe>> recipe = getCurrentRecipe();
         ItemStack output = recipe.get().value().assemble(new CrystallizerRecipeInput(inventory.getResource(INPUT_SLOT).toStack()));
 
-        try(Transaction transaction = Transaction.openRoot()) {
+        try (Transaction transaction = Transaction.openRoot()) {
             ItemAccess itemAccess = ItemAccess.forHandlerIndex(inventory, OUTPUT_SLOT);
 
             inventory.extract(INPUT_SLOT, inventory.getResource(INPUT_SLOT), 1, transaction);
@@ -150,7 +211,7 @@ public class CrystallizerBlockEntity extends BlockEntity implements MenuProvider
 
     private boolean hasRecipe() {
         Optional<RecipeHolder<CrystallizerRecipe>> recipe = getCurrentRecipe();
-        if(recipe.isEmpty()) {
+        if (recipe.isEmpty()) {
             return false;
         }
 

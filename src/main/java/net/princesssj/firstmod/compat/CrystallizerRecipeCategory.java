@@ -3,13 +3,13 @@ package net.princesssj.firstmod.compat;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
-import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import mezz.jei.api.gui.placement.HorizontalAlignment;
+import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.recipe.types.IRecipeType;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -58,12 +58,23 @@ public class CrystallizerRecipeCategory implements IRecipeCategory<RecipeHolder<
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<CrystallizerRecipe> recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 54, 34).add(recipe.value().inputItem());
-
         builder.addSlot(RecipeIngredientRole.OUTPUT, 104, 34).add(recipe.value().output());
     }
 
     @Override
-    public void draw(RecipeHolder<CrystallizerRecipe> recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor guiGraphics, double mouseX, double mouseY) {
-        this.overlay.draw(guiGraphics, 0, 0);
+    public void createRecipeExtras(IRecipeExtrasBuilder builder, RecipeHolder<CrystallizerRecipe> recipe, IFocusGroup focuses) {
+        builder.addDrawableWidget(overlay);
+
+        builder.addAnimatedRecipeArrowWidget(72)
+                .setPosition(73, 35);
+
+        int fePerTick = recipe.value().energyCost();
+        int totalFe = fePerTick * 72; // 72 ticks crafting time
+        Component costText = Component.literal(fePerTick + " FE/t (" + totalFe + " FE)");
+
+        builder.addText(costText, getWidth(), 10)
+                .setPosition(0, getHeight() - 14)
+                .setColor(0xFF404040)
+                .setTextAlignment(HorizontalAlignment.CENTER);
     }
 }

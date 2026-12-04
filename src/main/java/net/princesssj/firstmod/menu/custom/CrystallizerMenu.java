@@ -7,6 +7,8 @@ import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 import net.princesssj.firstmod.block.ModBlocks;
@@ -20,12 +22,12 @@ public class CrystallizerMenu extends AbstractContainerMenu {
 
     public CrystallizerMenu(int pContainerId, Inventory inv, FriendlyByteBuf extraData) {
         this(pContainerId, inv, inv.player.level().getBlockEntity(extraData.readBlockPos()),
-                new ItemStacksResourceHandler(2), new SimpleContainerData(2));
+                new ItemStacksResourceHandler(3), new SimpleContainerData(4));
     }
 
     public CrystallizerMenu(int pContainerId, Inventory inv, BlockEntity entity, ItemStacksResourceHandler handler, ContainerData data) {
         super(ModMenuTypes.CRYSTALLIZER_MENU.get(), pContainerId);
-
+        checkContainerDataCount(data, 4); // <-- Ensures client/server match
         blockEntity = ((CrystallizerBlockEntity) entity);
         this.level = inv.player.level();
         this.data = data;
@@ -33,15 +35,38 @@ public class CrystallizerMenu extends AbstractContainerMenu {
         addPlayerInventory(inv);
         addPlayerHotbar(inv);
 
-        this.addSlot(new ResourceHandlerSlot(handler, handler::set,0, 54,  34));
-        this.addSlot(new ResourceHandlerSlot(handler, handler::set,1, 104, 34) {
+        this.addSlot(new ResourceHandlerSlot(handler, handler::set, 0, 54, 34));
+        this.addSlot(new ResourceHandlerSlot(handler, handler::set, 1, 104, 34) {
             @Override
             public boolean mayPlace(ItemStack itemStack) {
                 return false;
             }
         });
+        this.addSlot(new ResourceHandlerSlot(handler, handler::set, 2, 18, 34) {
+            @Override
+            public boolean mayPlace(ItemStack itemStack) {
+                return ItemAccess.forStack(itemStack).getCapability(Capabilities.Energy.ITEM) != null;
+            }
+        });
+
+
 
         addDataSlots(data);
+    }
+
+    // helper methods for CrystallizerScreen:
+    public int getEnergy() {
+        return this.data.get(2);
+    }
+
+    public int getMaxEnergy() {
+        return this.data.get(3);
+    }
+
+    public int getScaledEnergyProgress(int barHeight) {
+        int energy = getEnergy();
+        int maxEnergy = getMaxEnergy();
+        return maxEnergy != 0 && energy != 0 ? (int) ((float) energy / maxEnergy * barHeight) : 0;
     }
 
     public boolean isCrafting() {
@@ -82,7 +107,7 @@ public class CrystallizerMenu extends AbstractContainerMenu {
     private static final int TE_INVENTORY_FIRST_SLOT_INDEX = VANILLA_FIRST_SLOT_INDEX + VANILLA_SLOT_COUNT;
 
     // THIS YOU HAVE TO DEFINE!
-    private static final int TE_INVENTORY_SLOT_COUNT = 2;  // must be the number of slots you have!
+    private static final int TE_INVENTORY_SLOT_COUNT = 3;  // must be the number of slots you have!
     @Override
     public ItemStack quickMoveStack(Player playerIn, int pIndex) {
         Slot sourceSlot = slots.get(pIndex);

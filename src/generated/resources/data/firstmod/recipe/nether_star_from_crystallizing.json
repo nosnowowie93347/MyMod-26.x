@@ -1,5 +1,6 @@
 {
   "type": "firstmod:crystallizing",
+  "energy_cost": 500,
   "ingredient": "minecraft:dirt",
   "result": {
     "id": "minecraft:nether_star"

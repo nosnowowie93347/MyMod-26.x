@@ -1,5 +1,7 @@
 package net.princesssj.firstmod;
 
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.princesssj.firstmod.block.ModBlocks;
 import net.princesssj.firstmod.block.entity.ModBlockEntities;
 import net.princesssj.firstmod.data.ModDataComponents;
@@ -64,6 +66,7 @@ public class FirstMod {
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
+        modEventBus.addListener(this::registerCapabilities);
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
@@ -93,6 +96,7 @@ public class FirstMod {
             event.accept(ModItems.AZURITE_HORSE_ARMOR);
         }
         if(event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(ModBlocks.CREATIVE_ENERGY_SOURCE);
             event.accept(ModItems.AZURITE_PICKAXE);
             event.accept(ModItems.AZURITE_SHOVEL);
             event.accept(ModItems.AZURITE_HOE);
@@ -114,5 +118,25 @@ public class FirstMod {
     public void onServerStarting(ServerStartingEvent event) {
         // Do something when the server starts
         LOGGER.info("HELLO from server starting");
+    }
+    public void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(
+                Capabilities.Energy.BLOCK,
+                ModBlockEntities.CRYSTALLIZER_BE.get(),
+                (be, side) -> be.energyStorage
+        );
+
+        event.registerBlockEntity(
+                Capabilities.Energy.BLOCK,
+                ModBlockEntities.CREATIVE_ENERGY_BE.get(),
+                (be, side) -> be.energyStorage
+        );
+
+        // Make sure your item handler capability is also registered if you haven't already:
+        event.registerBlockEntity(
+                Capabilities.Item.BLOCK,
+                ModBlockEntities.CRYSTALLIZER_BE.get(),
+                (be, side) -> be.inventory
+        );
     }
 }

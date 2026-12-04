@@ -1,6 +1,5 @@
 package net.princesssj.firstmod.datagen.recipe;
 
-import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.data.recipes.RecipeBuilder;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -18,6 +17,7 @@ public class CrystallizerRecipeBuilder implements RecipeBuilder {
     private final RecipeCategory category;
     private final ItemStackTemplate result;
     private final Ingredient ingredient;
+    private int energyCost = 40;
     private final RecipeUnlockAdvancementBuilder advancementBuilder = new RecipeUnlockAdvancementBuilder();
 
     private CrystallizerRecipeBuilder(RecipeCategory category, Ingredient ingredient, ItemStackTemplate result) {
@@ -32,6 +32,11 @@ public class CrystallizerRecipeBuilder implements RecipeBuilder {
 
     public static CrystallizerRecipeBuilder crystallizerRecipe(RecipeCategory category, Ingredient ingredient, ItemLike result) {
         return new CrystallizerRecipeBuilder(category, ingredient, new ItemStackTemplate(result.asItem()));
+    }
+
+    public CrystallizerRecipeBuilder energyCost(int energyCost) {
+        this.energyCost = energyCost;
+        return this;
     }
 
     @Override
@@ -52,7 +57,7 @@ public class CrystallizerRecipeBuilder implements RecipeBuilder {
 
     @Override
     public void save(RecipeOutput output, ResourceKey<Recipe<?>> id) {
-        CrystallizerRecipe recipe = new CrystallizerRecipe(this.ingredient, this.result);
+        CrystallizerRecipe recipe = new CrystallizerRecipe(this.ingredient, this.result, this.energyCost);
         output.accept(id, recipe, this.advancementBuilder.build(output, id, this.category));
     }
 }

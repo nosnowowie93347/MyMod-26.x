@@ -3,10 +3,7 @@ package net.princesssj.firstmod.compat;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.recipe.types.IRecipeType;
-import mezz.jei.api.registration.IGuiHandlerRegistration;
-import mezz.jei.api.registration.IRecipeCatalystRegistration;
-import mezz.jei.api.registration.IRecipeCategoryRegistration;
-import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.registration.*;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
@@ -17,6 +14,8 @@ import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.princesssj.firstmod.FirstMod;
 import net.princesssj.firstmod.block.ModBlocks;
+import net.princesssj.firstmod.menu.ModMenuTypes;
+import net.princesssj.firstmod.menu.custom.CrystallizerMenu;
 import net.princesssj.firstmod.menu.custom.CrystallizerScreen;
 import net.princesssj.firstmod.recipe.ModRecipes;
 import net.princesssj.firstmod.recipe.custom.CrystallizerRecipe;
@@ -47,14 +46,33 @@ public class ModJEIPlugin implements IModPlugin {
 
     @Override
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {
-        registration.addRecipeClickArea(CrystallizerScreen.class, 74, 30, 22, 20, CRYSTALLIZER);
+        registration.addRecipeClickArea(
+                CrystallizerScreen.class,
+                73, // x position of the arrow relative to GUI top-left
+                35, // y position of the arrow relative to GUI top-left
+                24, // width of the arrow
+                16, // height of the arrow
+                CRYSTALLIZER // your IRecipeType<RecipeHolder<CrystallizerRecipe>>
+        );
     }
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-        registration.addCraftingStation(CRYSTALLIZER, new ItemStack(ModBlocks.CRYSTALLIZER));
+        registration.addCraftingStation(CRYSTALLIZER, new ItemStack(ModBlocks.CRYSTALLIZER.get()));
     }
 
+    @Override
+    public void registerRecipeTransferHandlers(IRecipeTransferRegistration registration) {
+        registration.addRecipeTransferHandler(
+                CrystallizerMenu.class,
+                ModMenuTypes.CRYSTALLIZER_MENU.get(),
+                CRYSTALLIZER,
+                36, // recipeSlotStart: slot index 36 is your Crystallizer's input slot (0-8 hotbar, 9-35 player inv)
+                1,  // recipeSlotCount: 1 input slot
+                0,  // inventorySlotStart: slot index 0 starts the player's hotbar + main inventory
+                36  // inventorySlotCount: 36 total player slots (9 hotbar + 27 main inventory)
+        );
+    }
 
     // From Occultism
     // Under MIT License

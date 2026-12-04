@@ -57,6 +57,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
         dropSelf(ModBlocks.AZURITE_LAMP.get());
         dropSelf(ModBlocks.CRYSTALLIZER.get());
+        dropSelf(ModBlocks.CREATIVE_ENERGY_SOURCE.get());
 
         add(ModBlocks.ONION_CROP.get(), createCropDrops(ModBlocks.ONION_CROP.get(),
                 ModItems.ONION.get(), ModItems.ONION_SEEDS.get(), LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.ONION_CROP.get())

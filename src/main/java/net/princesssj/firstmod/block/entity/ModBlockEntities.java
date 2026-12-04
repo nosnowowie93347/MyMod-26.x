@@ -3,9 +3,11 @@ package net.princesssj.firstmod.block.entity;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.princesssj.firstmod.FirstMod;
 import net.princesssj.firstmod.block.ModBlocks;
+import net.princesssj.firstmod.block.entity.custom.CreativeEnergyBlockEntity;
 import net.princesssj.firstmod.block.entity.custom.CrystallizerBlockEntity;
 
 import java.util.function.Supplier;
@@ -17,6 +19,11 @@ public class ModBlockEntities {
     public static final Supplier<BlockEntityType<CrystallizerBlockEntity>> CRYSTALLIZER_BE =
             BLOCK_ENTITIES.register("crystallizer_be", () -> new BlockEntityType<>(
                     CrystallizerBlockEntity::new, ModBlocks.CRYSTALLIZER.get()));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CreativeEnergyBlockEntity>> CREATIVE_ENERGY_BE =
+            BLOCK_ENTITIES.register("creative_energy_be", () -> new BlockEntityType<>(
+                    CreativeEnergyBlockEntity::new, ModBlocks.CREATIVE_ENERGY_SOURCE.get()));
+
 
 
     public static void register(IEventBus eventBus) {

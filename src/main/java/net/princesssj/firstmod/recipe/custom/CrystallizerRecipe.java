@@ -1,8 +1,10 @@
 package net.princesssj.firstmod.recipe.custom;
 
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -11,12 +13,14 @@ import net.minecraft.world.level.Level;
 import net.princesssj.firstmod.recipe.ModRecipes;
 
 public record CrystallizerRecipe(Ingredient inputItem,
-                                 ItemStackTemplate output) implements Recipe<CrystallizerRecipeInput> {
+                                 ItemStackTemplate output, int energyCost) implements Recipe<CrystallizerRecipeInput> {
     public static final MapCodec<CrystallizerRecipe> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
                     Ingredient.CODEC.fieldOf("ingredient").forGetter(CrystallizerRecipe::inputItem),
-                    ItemStackTemplate.CODEC.fieldOf("result").forGetter(CrystallizerRecipe::output)
+                    ItemStackTemplate.CODEC.fieldOf("result").forGetter(CrystallizerRecipe::output),
+                    Codec.INT.optionalFieldOf("energy_cost", 40).forGetter(CrystallizerRecipe::energyCost)
             ).apply(instance, CrystallizerRecipe::new));
+
     public static final StreamCodec<RegistryFriendlyByteBuf, CrystallizerRecipe> STREAM_CODEC =
             StreamCodec.composite(
                     Ingredient.CONTENTS_STREAM_CODEC,
@@ -24,6 +28,7 @@ public record CrystallizerRecipe(Ingredient inputItem,
 
                     ItemStackTemplate.STREAM_CODEC,
                     CrystallizerRecipe::output,
+                    ByteBufCodecs.VAR_INT, CrystallizerRecipe::energyCost,
 
                     CrystallizerRecipe::new);
 

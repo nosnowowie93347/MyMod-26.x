@@ -220,6 +220,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output, "firstmod:end_rod_from_crystallizing");
 
         CrystallizerRecipeBuilder.crystallizerRecipe(RecipeCategory.MISC, Ingredient.of(Blocks.DIRT), Items.NETHER_STAR)
+                .energyCost(500)
                 .unlockedBy(getHasName(Blocks.DIRT), has(Blocks.DIRT))
                 .save(output, "firstmod:nether_star_from_crystallizing");
         CrystallizerRecipeBuilder.crystallizerRecipe(RecipeCategory.MISC, Ingredient.of(ModItems.RAW_AZURITE), ModItems.AZURITE, 3)

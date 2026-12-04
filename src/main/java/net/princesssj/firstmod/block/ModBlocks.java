@@ -35,6 +35,9 @@ public class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS =
             DeferredRegister.createBlocks(FirstMod.MOD_ID);
 
+    public static final DeferredBlock<Block> CREATIVE_ENERGY_SOURCE = registerBlock("creative_energy_source",
+            properties -> new CreativeEnergyBlock(properties.strength(2F).sound(SoundType.METAL)));
+
     public static final DeferredBlock<Block> AZURITE_BLOCK = registerBlock("azurite_block",
             properties -> new Block(properties.strength(4f)
                     .requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
@@ -101,6 +104,8 @@ public class ModBlocks {
 
     public static final DeferredBlock<Block> CRYSTALLIZER = registerBlock("crystallizer",
             properties -> new CrystallizerBlock(properties.strength(2F).requiresCorrectToolForDrops()));
+
+
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Function<BlockBehaviour.Properties, T> function, Component... components) {
         DeferredBlock<T> toReturn = BLOCKS.registerBlock(name, function);
