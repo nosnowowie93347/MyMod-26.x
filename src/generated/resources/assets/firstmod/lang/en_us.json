@@ -82,5 +82,6 @@
   "tooltip.firstmod.magic_block.tooltip": "It's quite §9MAGICAL§r",
   "tooltip.firstmod.metal_detector": "Press §eShift§r for more Information",
   "tooltip.firstmod.metal_detector.shift_down": "Discover valuables by clicking on Blocks",
-  "tooltip.firstmod.onion.tooltip": "Tastes like an Onion..."
+  "tooltip.firstmod.onion.tooltip": "Tastes like an Onion...",
+  "creativetab.firstmod.firstmod_tab": "Modded Tab"
 }

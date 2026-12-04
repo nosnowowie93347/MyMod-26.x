@@ -8,6 +8,7 @@ import net.princesssj.firstmod.block.entity.custom.EnergyCableBlockEntity;
 import net.princesssj.firstmod.data.ModDataComponents;
 import net.princesssj.firstmod.effect.ModEffects;
 import net.princesssj.firstmod.entity.ModEntities;
+import net.princesssj.firstmod.item.ModCreativeModeTabs;
 import net.princesssj.firstmod.item.ModItems;
 import net.princesssj.firstmod.menu.ModMenuTypes;
 import net.princesssj.firstmod.potion.ModPotions;
@@ -53,6 +54,8 @@ public class FirstMod {
 
         ModPotions.register(modEventBus);
 
+        ModCreativeModeTabs.register(modEventBus);
+
         ModBlockEntities.register(modEventBus);
         ModMenuTypes.register(modEventBus);
 
@@ -66,7 +69,6 @@ public class FirstMod {
         NeoForge.EVENT_BUS.register(this);
 
         // Register the item to a creative tab
-        modEventBus.addListener(this::addCreative);
         modEventBus.addListener(this::registerCapabilities);
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
@@ -75,45 +77,6 @@ public class FirstMod {
 
     private void commonSetup(FMLCommonSetupEvent event) {
 
-    }
-
-    // Add the example block item to the building blocks tab
-    private void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if(event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-            event.accept(ModItems.AZURITE);
-            event.accept(ModItems.RAW_AZURITE);
-        }
-        if(event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
-            event.accept(ModItems.ONION);
-        }
-        if(event.getTabKey() == CreativeModeTabs.COMBAT) {
-            event.accept(ModItems.AZURITE_SWORD);
-            event.accept(ModItems.AZURITE_AXE);
-            event.accept(ModItems.AZURITE_SPEAR);
-            event.accept(ModItems.AZURITE_HELMET);
-            event.accept(ModItems.AZURITE_CHESTPLATE);
-            event.accept(ModItems.AZURITE_LEGGINGS);
-            event.accept(ModItems.AZURITE_BOOTS);
-            event.accept(ModItems.AZURITE_HORSE_ARMOR);
-        }
-        if(event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
-            event.accept(ModBlocks.ENERGY_CABLE);
-            event.accept(ModBlocks.COAL_GENERATOR);
-            event.accept(ModBlocks.CREATIVE_ENERGY_SOURCE);
-            event.accept(ModItems.AZURITE_PICKAXE);
-            event.accept(ModItems.AZURITE_SHOVEL);
-            event.accept(ModItems.AZURITE_HOE);
-        }
-
-        if(event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
-            event.accept(ModBlocks.AZURITE_BLOCK);
-            event.accept(ModBlocks.AZURITE_DOOR);
-            event.accept(ModBlocks.AZURITE_TRAPDOOR);
-            event.accept(ModBlocks.AZURITE_FENCE);
-            event.accept(ModBlocks.AZURITE_FENCE_GATE);
-            event.accept(ModBlocks.AZURITE_STAIRS);
-            event.accept(ModBlocks.AZURITE_SLAB);
-        }
     }
 
     // You can use SubscribeEvent and let the Event Bus discover methods to call
