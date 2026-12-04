@@ -11,6 +11,8 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import net.princesssj.firstmod.block.custom.ConnectionMode;
 import net.princesssj.firstmod.block.entity.ModBlockEntities;
 import org.jspecify.annotations.Nullable;
 
@@ -30,32 +32,77 @@ public class EnergyCableBlockEntity extends BlockEntity {
         }
     };
 
-    // Per-side wrappers so we know which direction pushed energy into this cable
+    private final Map<Direction, ConnectionMode> sideModes = new EnumMap<>(Direction.class);
     private final Map<Direction, SidedCableEnergyHandler> sidedHandlers = new EnumMap<>(Direction.class);
     private @Nullable Direction lastReceivedFrom = null;
 
     public EnergyCableBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ENERGY_CABLE_BE.get(), pos, state);
         for (Direction dir : Direction.values()) {
+            sideModes.put(dir, ConnectionMode.NORMAL);
             sidedHandlers.put(dir, new SidedCableEnergyHandler(dir));
         }
     }
 
-    public EnergyHandler getEnergyHandler(@Nullable Direction side) {
-        return side == null ? energyStorage : sidedHandlers.get(side);
+    public ConnectionMode getSideMode(Direction side) {
+        return sideModes.getOrDefault(side, ConnectionMode.NORMAL);
+    }
+
+    public ConnectionMode cycleSideMode(Direction side) {
+        ConnectionMode next = getSideMode(side).next();
+        sideModes.put(side, next);
+        setChanged();
+        return next;
+    }
+
+    public @Nullable EnergyHandler getEnergyHandler(@Nullable Direction side) {
+        if (side == null) {
+            return energyStorage;
+        }
+        if (!getSideMode(side).isConnected()) {
+            return null;
+        }
+        return sidedHandlers.get(side);
     }
 
     public void tick(Level level, BlockPos pos, BlockState state) {
+        // 1. Actively pull FE from any side configured to EXTRACT
+        for (Direction dir : Direction.values()) {
+            if (getSideMode(dir) != ConnectionMode.EXTRACT) {
+                continue;
+            }
+            int space = energyStorage.getCapacityAsInt() - energyStorage.getAmountAsInt();
+            if (space <= 0) {
+                break;
+            }
+            EnergyHandler source = level.getCapability(Capabilities.Energy.BLOCK, pos.relative(dir), dir.getOpposite());
+            if (source != null) {
+                int toPull = Math.min(space, MAX_TRANSFER);
+                try (Transaction transaction = Transaction.openRoot()) {
+                    int extracted = source.extract(toPull, transaction);
+                    if (extracted > 0) {
+                        energyStorage.set(energyStorage.getAmountAsInt() + extracted);
+                        lastReceivedFrom = dir;
+                        transaction.commit();
+                    }
+                }
+            }
+        }
+
+        // 2. Push stored FE to valid receivers (NORMAL or INSERT sides, excluding EXTRACT/NONE and lastReceivedFrom)
         int stored = energyStorage.getAmountAsInt();
         if (stored <= 0) {
             lastReceivedFrom = null;
             return;
         }
 
-        // Collect all valid adjacent energy receivers (excluding the side that just fed this cable)
         List<EnergyHandler> targets = new ArrayList<>();
         for (Direction dir : Direction.values()) {
             if (dir == lastReceivedFrom) {
+                continue;
+            }
+            ConnectionMode mode = getSideMode(dir);
+            if (mode != ConnectionMode.NORMAL && mode != ConnectionMode.INSERT) {
                 continue;
             }
             EnergyHandler neighbor = level.getCapability(Capabilities.Energy.BLOCK, pos.relative(dir), dir.getOpposite());
@@ -88,12 +135,24 @@ public class EnergyCableBlockEntity extends BlockEntity {
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         output.putChild("energy", energyStorage);
+        for (Direction dir : Direction.values()) {
+            output.putString("mode_" + dir.getName(), getSideMode(dir).getSerializedName());
+        }
     }
 
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         input.child("energy").ifPresent(energyStorage::deserialize);
+        for (Direction dir : Direction.values()) {
+            String saved = input.getStringOr("mode_" + dir.getName(), ConnectionMode.NORMAL.getSerializedName());
+            for (ConnectionMode mode : ConnectionMode.values()) {
+                if (mode.getSerializedName().equals(saved)) {
+                    sideModes.put(dir, mode);
+                    break;
+                }
+            }
+        }
     }
 
     private class SidedCableEnergyHandler implements EnergyHandler {
@@ -114,7 +173,12 @@ public class EnergyCableBlockEntity extends BlockEntity {
         }
 
         @Override
-        public int insert(int amount, net.neoforged.neoforge.transfer.transaction.TransactionContext transaction) {
+        public int insert(int amount, TransactionContext transaction) {
+            ConnectionMode mode = getSideMode(side);
+            // INSERT-only and NONE sides reject external machines pushing into the cable
+            if (mode == ConnectionMode.INSERT || mode == ConnectionMode.NONE) {
+                return 0;
+            }
             int inserted = energyStorage.insert(amount, transaction);
             if (inserted > 0) {
                 lastReceivedFrom = side;
@@ -123,7 +187,12 @@ public class EnergyCableBlockEntity extends BlockEntity {
         }
 
         @Override
-        public int extract(int amount, net.neoforged.neoforge.transfer.transaction.TransactionContext transaction) {
+        public int extract(int amount, TransactionContext transaction) {
+            ConnectionMode mode = getSideMode(side);
+            // EXTRACT-only and NONE sides reject external machines pulling from the cable
+            if (mode == ConnectionMode.EXTRACT || mode == ConnectionMode.NONE) {
+                return 0;
+            }
             return energyStorage.extract(amount, transaction);
         }
     }

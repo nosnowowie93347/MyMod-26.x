@@ -10,7 +10,23 @@
         "model": "firstmod:block/energy_cable_arm"
       },
       "when": {
-        "north": "true"
+        "north": "normal"
+      }
+    },
+    {
+      "apply": {
+        "model": "firstmod:block/energy_cable_arm_extract"
+      },
+      "when": {
+        "north": "extract"
+      }
+    },
+    {
+      "apply": {
+        "model": "firstmod:block/energy_cable_arm_insert"
+      },
+      "when": {
+        "north": "insert"
       }
     },
     {
@@ -19,7 +35,25 @@
         "y": 90
       },
       "when": {
-        "east": "true"
+        "east": "normal"
+      }
+    },
+    {
+      "apply": {
+        "model": "firstmod:block/energy_cable_arm_extract",
+        "y": 90
+      },
+      "when": {
+        "east": "extract"
+      }
+    },
+    {
+      "apply": {
+        "model": "firstmod:block/energy_cable_arm_insert",
+        "y": 90
+      },
+      "when": {
+        "east": "insert"
       }
     },
     {
@@ -28,7 +62,25 @@
         "y": 180
       },
       "when": {
-        "south": "true"
+        "south": "normal"
+      }
+    },
+    {
+      "apply": {
+        "model": "firstmod:block/energy_cable_arm_extract",
+        "y": 180
+      },
+      "when": {
+        "south": "extract"
+      }
+    },
+    {
+      "apply": {
+        "model": "firstmod:block/energy_cable_arm_insert",
+        "y": 180
+      },
+      "when": {
+        "south": "insert"
       }
     },
     {
@@ -37,7 +89,25 @@
         "y": 270
       },
       "when": {
-        "west": "true"
+        "west": "normal"
+      }
+    },
+    {
+      "apply": {
+        "model": "firstmod:block/energy_cable_arm_extract",
+        "y": 270
+      },
+      "when": {
+        "west": "extract"
+      }
+    },
+    {
+      "apply": {
+        "model": "firstmod:block/energy_cable_arm_insert",
+        "y": 270
+      },
+      "when": {
+        "west": "insert"
       }
     },
     {
@@ -46,7 +116,25 @@
         "x": 270
       },
       "when": {
-        "up": "true"
+        "up": "normal"
+      }
+    },
+    {
+      "apply": {
+        "model": "firstmod:block/energy_cable_arm_extract",
+        "x": 270
+      },
+      "when": {
+        "up": "extract"
+      }
+    },
+    {
+      "apply": {
+        "model": "firstmod:block/energy_cable_arm_insert",
+        "x": 270
+      },
+      "when": {
+        "up": "insert"
       }
     },
     {
@@ -55,7 +143,25 @@
         "x": 90
       },
       "when": {
-        "down": "true"
+        "down": "normal"
+      }
+    },
+    {
+      "apply": {
+        "model": "firstmod:block/energy_cable_arm_extract",
+        "x": 90
+      },
+      "when": {
+        "down": "extract"
+      }
+    },
+    {
+      "apply": {
+        "model": "firstmod:block/energy_cable_arm_insert",
+        "x": 90
+      },
+      "when": {
+        "down": "insert"
       }
     }
   ]

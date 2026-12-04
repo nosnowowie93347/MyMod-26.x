@@ -13,6 +13,7 @@ import net.princesssj.firstmod.entity.ModEntities;
 import net.princesssj.firstmod.food.ModFoods;
 import net.princesssj.firstmod.item.custom.DataTabletItem;
 import net.princesssj.firstmod.item.custom.MetalDetectorItem;
+import net.princesssj.firstmod.item.custom.WrenchItem;
 import net.princesssj.firstmod.sound.ModSounds;
 
 import java.util.function.Consumer;
@@ -37,6 +38,9 @@ public class ModItems {
 
     public static final DeferredItem<Item> END_FIRE_STARTER = ITEMS.registerItem("end_fire_starter",
             properties -> new Item(properties.stacksTo(32)));
+
+    public static final DeferredItem<Item> WRENCH = ITEMS.registerItem("wrench",
+            WrenchItem::new);
 
     public static final DeferredItem<Item> AZURITE_SWORD = ITEMS.registerItem("azurite_sword",
             properties -> new Item(properties.sword(ModToolTiers.AZURITE, 5, -2.4f)));

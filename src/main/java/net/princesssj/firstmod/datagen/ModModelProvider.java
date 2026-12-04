@@ -7,8 +7,9 @@ import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.princesssj.firstmod.FirstMod;
-import net.princesssj.firstmod.block.custom.EnergyCableBlock;
+import net.princesssj.firstmod.block.custom.*;
 import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
@@ -19,13 +20,7 @@ import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.properties.conditional.HasComponent;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.Identifier;
-import net.minecraft.world.level.block.Block;
-import net.princesssj.firstmod.FirstMod;
 import net.princesssj.firstmod.block.ModBlocks;
-import net.princesssj.firstmod.block.custom.AzuriteLampBlock;
-import net.princesssj.firstmod.block.custom.CoalGeneratorBlock;
-import net.princesssj.firstmod.block.custom.OnionCropBlock;
 import net.princesssj.firstmod.data.ModDataComponents;
 import net.princesssj.firstmod.item.ModArmorMaterials;
 import net.princesssj.firstmod.item.ModItems;
@@ -44,6 +39,7 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.METAL_DETECTOR.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.ONION.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.END_FIRE_STARTER.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.WRENCH.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
 
         itemModels.generateFlatItem(ModItems.AZURITE_SWORD.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(ModItems.AZURITE_PICKAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
@@ -161,28 +157,52 @@ public class ModModelProvider extends ModelProvider {
 
     private void createEnergyCable(BlockModelGenerators blockModels, Block block) {
         Identifier coreModel = Identifier.fromNamespaceAndPath(FirstMod.MOD_ID, "block/energy_cable_core");
-        Identifier armModel = Identifier.fromNamespaceAndPath(FirstMod.MOD_ID, "block/energy_cable_arm");
+        Identifier armNormal = Identifier.fromNamespaceAndPath(FirstMod.MOD_ID, "block/energy_cable_arm");
+        Identifier armExtract = Identifier.fromNamespaceAndPath(FirstMod.MOD_ID, "block/energy_cable_arm_extract");
+        Identifier armInsert = Identifier.fromNamespaceAndPath(FirstMod.MOD_ID, "block/energy_cable_arm_insert");
 
         MultiVariant coreVariant = BlockModelGenerators.plainVariant(coreModel);
-        MultiVariant armVariant = BlockModelGenerators.plainVariant(armModel);
+        MultiVariant normalVariant = BlockModelGenerators.plainVariant(armNormal);
+        MultiVariant extractVariant = BlockModelGenerators.plainVariant(armExtract);
+        MultiVariant insertVariant = BlockModelGenerators.plainVariant(armInsert);
 
-        // 1. Multipart blockstate with center core + 6 directional arms
-        blockModels.blockStateOutput.accept(
-                MultiPartGenerator.multiPart(block)
-                        .with(coreVariant)
-                        .with(BlockModelGenerators.condition().term(EnergyCableBlock.NORTH, true), armVariant)
-                        .with(BlockModelGenerators.condition().term(EnergyCableBlock.EAST, true),
-                                armVariant.with(BlockModelGenerators.Y_ROT_90))
-                        .with(BlockModelGenerators.condition().term(EnergyCableBlock.SOUTH, true),
-                                armVariant.with(BlockModelGenerators.Y_ROT_180))
-                        .with(BlockModelGenerators.condition().term(EnergyCableBlock.WEST, true),
-                                armVariant.with(BlockModelGenerators.Y_ROT_270))
-                        .with(BlockModelGenerators.condition().term(EnergyCableBlock.UP, true),
-                                armVariant.with(BlockModelGenerators.X_ROT_270))
-                        .with(BlockModelGenerators.condition().term(EnergyCableBlock.DOWN, true),
-                                armVariant.with(BlockModelGenerators.X_ROT_90))
-        );
+        MultiPartGenerator generator = MultiPartGenerator.multiPart(block)
+                .with(coreVariant);
 
-        // 2. Client item definition (uses your custom item model if present, or falls back to coreModel)
-        blockModels.registerSimpleItemModel(block, coreModel);    }
+        addCableDirection(generator, EnergyCableBlock.NORTH, normalVariant, extractVariant, insertVariant);
+        addCableDirection(generator, EnergyCableBlock.EAST,
+                normalVariant.with(BlockModelGenerators.Y_ROT_90),
+                extractVariant.with(BlockModelGenerators.Y_ROT_90),
+                insertVariant.with(BlockModelGenerators.Y_ROT_90));
+        addCableDirection(generator, EnergyCableBlock.SOUTH,
+                normalVariant.with(BlockModelGenerators.Y_ROT_180),
+                extractVariant.with(BlockModelGenerators.Y_ROT_180),
+                insertVariant.with(BlockModelGenerators.Y_ROT_180));
+        addCableDirection(generator, EnergyCableBlock.WEST,
+                normalVariant.with(BlockModelGenerators.Y_ROT_270),
+                extractVariant.with(BlockModelGenerators.Y_ROT_270),
+                insertVariant.with(BlockModelGenerators.Y_ROT_270));
+        addCableDirection(generator, EnergyCableBlock.UP,
+                normalVariant.with(BlockModelGenerators.X_ROT_270),
+                extractVariant.with(BlockModelGenerators.X_ROT_270),
+                insertVariant.with(BlockModelGenerators.X_ROT_270));
+        addCableDirection(generator, EnergyCableBlock.DOWN,
+                normalVariant.with(BlockModelGenerators.X_ROT_90),
+                extractVariant.with(BlockModelGenerators.X_ROT_90),
+                insertVariant.with(BlockModelGenerators.X_ROT_90));
+
+        blockModels.blockStateOutput.accept(generator);
+        blockModels.registerSimpleItemModel(block, coreModel);
+    }
+
+    private static void addCableDirection(MultiPartGenerator generator,
+                                          EnumProperty<ConnectionMode> property,
+                                          MultiVariant normal,
+                                          MultiVariant extract,
+                                          MultiVariant insert) {
+        generator.with(BlockModelGenerators.condition().term(property, ConnectionMode.NORMAL), normal);
+        generator.with(BlockModelGenerators.condition().term(property, ConnectionMode.EXTRACT), extract);
+        generator.with(BlockModelGenerators.condition().term(property, ConnectionMode.INSERT), insert);
+    }
+
 }

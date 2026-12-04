@@ -17,8 +17,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -29,17 +28,17 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 
-public class EnergyCableBlock extends BaseEntityBlock {
+public class EnergyCableBlock extends BaseEntityBlock implements IWrenchable {
     public static final MapCodec<EnergyCableBlock> CODEC = simpleCodec(EnergyCableBlock::new);
 
-    public static final BooleanProperty NORTH = BlockStateProperties.NORTH;
-    public static final BooleanProperty EAST = BlockStateProperties.EAST;
-    public static final BooleanProperty SOUTH = BlockStateProperties.SOUTH;
-    public static final BooleanProperty WEST = BlockStateProperties.WEST;
-    public static final BooleanProperty UP = BlockStateProperties.UP;
-    public static final BooleanProperty DOWN = BlockStateProperties.DOWN;
+    public static final EnumProperty<ConnectionMode> NORTH = EnumProperty.create("north", ConnectionMode.class);
+    public static final EnumProperty<ConnectionMode> EAST = EnumProperty.create("east", ConnectionMode.class);
+    public static final EnumProperty<ConnectionMode> SOUTH = EnumProperty.create("south", ConnectionMode.class);
+    public static final EnumProperty<ConnectionMode> WEST = EnumProperty.create("west", ConnectionMode.class);
+    public static final EnumProperty<ConnectionMode> UP = EnumProperty.create("up", ConnectionMode.class);
+    public static final EnumProperty<ConnectionMode> DOWN = EnumProperty.create("down", ConnectionMode.class);
 
-    public static final Map<Direction, BooleanProperty> PROPERTY_BY_DIRECTION = Map.of(
+    public static final Map<Direction, EnumProperty<ConnectionMode>> PROPERTY_BY_DIRECTION = Map.of(
             Direction.NORTH, NORTH,
             Direction.EAST, EAST,
             Direction.SOUTH, SOUTH,
@@ -48,7 +47,6 @@ public class EnergyCableBlock extends BaseEntityBlock {
             Direction.DOWN, DOWN
     );
 
-    // 6x6 center core (from 5 to 11 on a 16-pixel grid) + directional arms
     private static final VoxelShape CORE_SHAPE = Block.box(5, 5, 5, 11, 11, 11);
     private static final Map<Direction, VoxelShape> ARM_SHAPES = Map.of(
             Direction.NORTH, Block.box(5, 5, 0, 11, 11, 5),
@@ -62,12 +60,12 @@ public class EnergyCableBlock extends BaseEntityBlock {
     public EnergyCableBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any()
-                .setValue(NORTH, false)
-                .setValue(EAST, false)
-                .setValue(SOUTH, false)
-                .setValue(WEST, false)
-                .setValue(UP, false)
-                .setValue(DOWN, false));
+                .setValue(NORTH, ConnectionMode.NONE)
+                .setValue(EAST, ConnectionMode.NONE)
+                .setValue(SOUTH, ConnectionMode.NONE)
+                .setValue(WEST, ConnectionMode.NONE)
+                .setValue(UP, ConnectionMode.NONE)
+                .setValue(DOWN, ConnectionMode.NONE));
     }
 
     @Override
@@ -89,7 +87,7 @@ public class EnergyCableBlock extends BaseEntityBlock {
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         VoxelShape shape = CORE_SHAPE;
         for (Direction dir : Direction.values()) {
-            if (state.getValue(PROPERTY_BY_DIRECTION.get(dir))) {
+            if (state.getValue(PROPERTY_BY_DIRECTION.get(dir)).isConnected()) {
                 shape = Shapes.or(shape, ARM_SHAPES.get(dir));
             }
         }
@@ -102,7 +100,8 @@ public class EnergyCableBlock extends BaseEntityBlock {
         BlockPos pos = context.getClickedPos();
         BlockState state = this.defaultBlockState();
         for (Direction dir : Direction.values()) {
-            state = state.setValue(PROPERTY_BY_DIRECTION.get(dir), canConnectTo(level, pos.relative(dir), dir.getOpposite()));
+            boolean connected = canConnectTo(level, pos, dir, ConnectionMode.NORMAL);
+            state = state.setValue(PROPERTY_BY_DIRECTION.get(dir), connected ? ConnectionMode.NORMAL : ConnectionMode.NONE);
         }
         return state;
     }
@@ -112,17 +111,56 @@ public class EnergyCableBlock extends BaseEntityBlock {
                                      BlockPos pos, Direction direction, BlockPos neighborPos,
                                      BlockState neighborState, RandomSource random) {
         if (level instanceof Level realLevel) {
-            return state.setValue(PROPERTY_BY_DIRECTION.get(direction),
-                    canConnectTo(realLevel, neighborPos, direction.getOpposite()));
+            ConnectionMode configuredMode = realLevel.getBlockEntity(pos) instanceof EnergyCableBlockEntity cable
+                    ? cable.getSideMode(direction)
+                    : state.getValue(PROPERTY_BY_DIRECTION.get(direction));
+
+            boolean connected = canConnectTo(realLevel, pos, direction, configuredMode);
+            return state.setValue(PROPERTY_BY_DIRECTION.get(direction), connected ? configuredMode : ConnectionMode.NONE);
         }
         return super.updateShape(state, level, scheduledTickAccess, pos, direction, neighborPos, neighborState, random);
     }
 
-    private boolean canConnectTo(Level level, BlockPos neighborPos, Direction sideOnNeighbor) {
+    private boolean canConnectTo(Level level, BlockPos cablePos, Direction dir, ConnectionMode selfMode) {
+        if (!selfMode.isConnected()) {
+            return false;
+        }
+        BlockPos neighborPos = cablePos.relative(dir);
+        if (level.getBlockEntity(neighborPos) instanceof EnergyCableBlockEntity neighborCable
+                && !neighborCable.getSideMode(dir.getOpposite()).isConnected()) {
+            return false;
+        }
         if (level.getBlockState(neighborPos).getBlock() instanceof EnergyCableBlock) {
             return true;
         }
-        return level.getCapability(Capabilities.Energy.BLOCK, neighborPos, sideOnNeighbor) != null;
+        return level.getCapability(Capabilities.Energy.BLOCK, neighborPos, dir.getOpposite()) != null;
+    }
+
+    @Override
+    public @Nullable ConnectionMode cycleSideMode(Level level, BlockPos pos, BlockState state, Direction side) {
+        if (!(level.getBlockEntity(pos) instanceof EnergyCableBlockEntity cable)) {
+            return null;
+        }
+        ConnectionMode next = cable.cycleSideMode(side);
+        boolean connected = canConnectTo(level, pos, side, next);
+
+        BlockState updatedState = state.setValue(PROPERTY_BY_DIRECTION.get(side), connected ? next : ConnectionMode.NONE);
+        level.setBlockAndUpdate(pos, updatedState);
+        level.invalidateCapabilities(pos);
+
+        BlockPos neighborPos = pos.relative(side);
+        level.neighborChanged(neighborPos, this, null);
+        if (level.getBlockState(neighborPos).getBlock() instanceof EnergyCableBlock neighborBlock) {
+            BlockState neighborState = level.getBlockState(neighborPos);
+            ConnectionMode neighborMode = level.getBlockEntity(neighborPos) instanceof EnergyCableBlockEntity nc
+                    ? nc.getSideMode(side.getOpposite())
+                    : neighborState.getValue(PROPERTY_BY_DIRECTION.get(side.getOpposite()));
+            boolean neighborConnected = neighborBlock.canConnectTo(level, neighborPos, side.getOpposite(), neighborMode);
+            level.setBlockAndUpdate(neighborPos,
+                    neighborState.setValue(PROPERTY_BY_DIRECTION.get(side.getOpposite()), neighborConnected ? neighborMode : ConnectionMode.NONE));
+        }
+
+        return next;
     }
 
     @Override
