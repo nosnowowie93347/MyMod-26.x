@@ -4,9 +4,13 @@ import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.recipe.types.IRecipeType;
 import mezz.jei.api.registration.*;
+import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.FuelValues;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -15,11 +19,14 @@ import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.princesssj.firstmod.FirstMod;
 import net.princesssj.firstmod.block.ModBlocks;
 import net.princesssj.firstmod.menu.ModMenuTypes;
+import net.princesssj.firstmod.menu.custom.CoalGeneratorScreen;
 import net.princesssj.firstmod.menu.custom.CrystallizerMenu;
 import net.princesssj.firstmod.menu.custom.CrystallizerScreen;
 import net.princesssj.firstmod.recipe.ModRecipes;
 import net.princesssj.firstmod.recipe.custom.CrystallizerRecipe;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 @JeiPlugin
@@ -27,38 +34,73 @@ public class ModJEIPlugin implements IModPlugin {
     private static RecipeMap syncedRecipes = RecipeMap.EMPTY;
 
     public static final IRecipeType<RecipeHolder<CrystallizerRecipe>> CRYSTALLIZER = createRecipeHolderType("crystallizing");
+    public static final IRecipeType<CoalGeneratorFuelRecipe> COAL_GENERATOR =
+            IRecipeType.create(Identifier.fromNamespaceAndPath(FirstMod.MOD_ID, "coal_generating"), CoalGeneratorFuelRecipe.class);
 
     @Override
     public Identifier getPluginUid() {
         return Identifier.fromNamespaceAndPath(FirstMod.MOD_ID, "jei_plugin");
     }
 
-
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
-        registration.addRecipeCategories(new CrystallizerRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
+        var guiHelper = registration.getJeiHelpers().getGuiHelper();
+        registration.addRecipeCategories(new CrystallizerRecipeCategory(guiHelper));
+        registration.addRecipeCategories(new CoalGeneratorRecipeCategory(guiHelper));
     }
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         registration.addRecipes(CRYSTALLIZER, this.getRecipes(syncedRecipes, ModRecipes.CRYSTALLIZER_TYPE.get()));
+        registration.addRecipes(COAL_GENERATOR, getCoalGeneratorFuelRecipes());
+    }
+
+    private List<CoalGeneratorFuelRecipe> getCoalGeneratorFuelRecipes() {
+        List<CoalGeneratorFuelRecipe> recipes = new ArrayList<>();
+        Level level = Minecraft.getInstance().level;
+        if (level == null) {
+            return recipes;
+        }
+
+        FuelValues fuelValues = level.fuelValues();
+        for (Item fuelItem : fuelValues.fuelItems()) {
+            ItemStack stack = new ItemStack(fuelItem);
+            int burnTime = fuelValues.burnDuration(stack);
+            if (burnTime > 0) {
+                recipes.add(new CoalGeneratorFuelRecipe(List.of(stack), burnTime));
+            }
+        }
+
+        // Sort fuels from lowest to highest FE output (or reverse for highest first)
+        recipes.sort(Comparator.comparingInt(CoalGeneratorFuelRecipe::totalEnergy));
+        return recipes;
     }
 
     @Override
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {
         registration.addRecipeClickArea(
                 CrystallizerScreen.class,
-                73, // x position of the arrow relative to GUI top-left
-                35, // y position of the arrow relative to GUI top-left
-                24, // width of the arrow
-                16, // height of the arrow
-                CRYSTALLIZER // your IRecipeType<RecipeHolder<CrystallizerRecipe>>
+                73,
+                35,
+                24,
+                16,
+                CRYSTALLIZER
+        );
+
+        registration.addRecipeClickArea(
+                CoalGeneratorScreen.class,
+                81,
+                55,
+                14,
+                14,
+                COAL_GENERATOR
         );
     }
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addCraftingStation(CRYSTALLIZER, new ItemStack(ModBlocks.CRYSTALLIZER.get()));
+        registration.addCraftingStation(COAL_GENERATOR, new ItemStack(ModBlocks.COAL_GENERATOR.get()));
     }
 
     @Override
@@ -67,10 +109,10 @@ public class ModJEIPlugin implements IModPlugin {
                 CrystallizerMenu.class,
                 ModMenuTypes.CRYSTALLIZER_MENU.get(),
                 CRYSTALLIZER,
-                36, // recipeSlotStart: slot index 36 is your Crystallizer's input slot (0-8 hotbar, 9-35 player inv)
-                1,  // recipeSlotCount: 1 input slot
-                0,  // inventorySlotStart: slot index 0 starts the player's hotbar + main inventory
-                36  // inventorySlotCount: 36 total player slots (9 hotbar + 27 main inventory)
+                36,
+                1,
+                0,
+                36
         );
     }
 

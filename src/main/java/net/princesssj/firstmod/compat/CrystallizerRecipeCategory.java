@@ -3,6 +3,7 @@ package net.princesssj.firstmod.compat;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.gui.placement.HorizontalAlignment;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
@@ -10,6 +11,7 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.recipe.types.IRecipeType;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -63,8 +65,6 @@ public class CrystallizerRecipeCategory implements IRecipeCategory<RecipeHolder<
 
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, RecipeHolder<CrystallizerRecipe> recipe, IFocusGroup focuses) {
-        builder.addDrawableWidget(overlay);
-
         builder.addAnimatedRecipeArrowWidget(72)
                 .setPosition(73, 35);
 
@@ -76,5 +76,10 @@ public class CrystallizerRecipeCategory implements IRecipeCategory<RecipeHolder<
                 .setPosition(0, getHeight() - 14)
                 .setColor(0xFF404040)
                 .setTextAlignment(HorizontalAlignment.CENTER);
+    }
+
+    @Override
+    public void draw(RecipeHolder<CrystallizerRecipe> recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor guiGraphics, double mouseX, double mouseY) {
+        overlay.draw(guiGraphics, 0, 0);
     }
 }
