@@ -278,4 +278,8 @@ public class CrystallizerBlockEntity extends BlockEntity implements MenuProvider
     public void onDataPacket(Connection net, ValueInput valueInput) {
         super.onDataPacket(net, valueInput);
     }
+
+    public int getProgress() { return progress; }
+
+    public int getMaxProgress() { return maxProgress; }
 }

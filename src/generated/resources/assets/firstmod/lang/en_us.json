@@ -36,6 +36,9 @@
   "block.firstmod.raw_azurite_block": "Block of Raw Azurite",
   "block.firstmod.stripped_driftwood_log": "Stripped Driftwood Log",
   "block.firstmod.stripped_driftwood_wood": "Stripped Driftwood Wood",
+  "config.jade.plugin_firstmod.coal_generator_data": "Coal Generator Info",
+  "config.jade.plugin_firstmod.crystallizer_data": "Crystallizer Info",
+  "config.jade.plugin_firstmod.energy_cable_data": "Energy Cable Info",
   "death.attack.stinky": "%s was stinkied to death!",
   "death.attack.stinky.player": "%s was stinkied to death trying to outrun %s",
   "effect.firstmod.stinky": "Stinky",
@@ -82,6 +85,5 @@
   "tooltip.firstmod.magic_block.tooltip": "It's quite §9MAGICAL§r",
   "tooltip.firstmod.metal_detector": "Press §eShift§r for more Information",
   "tooltip.firstmod.metal_detector.shift_down": "Discover valuables by clicking on Blocks",
-  "tooltip.firstmod.onion.tooltip": "Tastes like an Onion...",
-  "creativetab.firstmod.firstmod_tab": "Modded Tab"
+  "tooltip.firstmod.onion.tooltip": "Tastes like an Onion..."
 }

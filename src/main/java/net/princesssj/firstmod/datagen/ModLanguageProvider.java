@@ -94,6 +94,10 @@ public class ModLanguageProvider extends LanguageProvider {
 
         add("jukebox_song.firstmod.bar_brawl", "Bryan Tech - Bar Brawl (CC0)");
 
+        add("config.jade.plugin_firstmod.crystallizer_data", "Crystallizer Info");
+        add("config.jade.plugin_firstmod.energy_cable_data", "Energy Cable Info");
+        add("config.jade.plugin_firstmod.coal_generator_data", "Coal Generator Info");
+
         /* STATS, EFFECTS, DEATH MESSAGES & SOUNDS */
         add("stat.firstmod.valuables_found", "Valuables Found");
 

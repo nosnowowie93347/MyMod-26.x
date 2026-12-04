@@ -1,5 +1,6 @@
 {
   "type": "firstmod:crystallizing",
+  "energy_cost": 350,
   "ingredient": "minecraft:stick",
   "result": {
     "count": 2,

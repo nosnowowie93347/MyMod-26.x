@@ -192,4 +192,6 @@ public class CoalGeneratorBlockEntity extends BlockEntity implements MenuProvide
         input.child("inventory").ifPresent(inventory::deserialize);
         input.child("energy").ifPresent(energyStorage::deserialize);
     }
+
+    public int getBurnTime() { return burnTime; }
 }
