@@ -37,6 +37,11 @@ public class ModBlocks {
 
     public static final DeferredBlock<Block> CREATIVE_ENERGY_SOURCE = registerBlock("creative_energy_source",
             properties -> new CreativeEnergyBlock(properties.strength(2F).sound(SoundType.METAL)));
+    public static final DeferredBlock<Block> COAL_GENERATOR = registerBlock("coal_generator",
+            properties -> new CoalGeneratorBlock(properties.strength(3.5F)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(state -> state.getValue(CoalGeneratorBlock.LIT) ? 13 : 0)));
+
 
     public static final DeferredBlock<Block> AZURITE_BLOCK = registerBlock("azurite_block",
             properties -> new Block(properties.strength(4f)

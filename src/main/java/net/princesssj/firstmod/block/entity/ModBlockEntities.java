@@ -7,6 +7,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.princesssj.firstmod.FirstMod;
 import net.princesssj.firstmod.block.ModBlocks;
+import net.princesssj.firstmod.block.entity.custom.CoalGeneratorBlockEntity;
 import net.princesssj.firstmod.block.entity.custom.CreativeEnergyBlockEntity;
 import net.princesssj.firstmod.block.entity.custom.CrystallizerBlockEntity;
 
@@ -23,6 +24,11 @@ public class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CreativeEnergyBlockEntity>> CREATIVE_ENERGY_BE =
             BLOCK_ENTITIES.register("creative_energy_be", () -> new BlockEntityType<>(
                     CreativeEnergyBlockEntity::new, ModBlocks.CREATIVE_ENERGY_SOURCE.get()));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoalGeneratorBlockEntity>> COAL_GENERATOR_BE =
+            BLOCK_ENTITIES.register("coal_generator_be", () -> new BlockEntityType<>(
+                    CoalGeneratorBlockEntity::new, ModBlocks.COAL_GENERATOR.get()));
+
 
 
 

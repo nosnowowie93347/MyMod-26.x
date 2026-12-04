@@ -19,10 +19,7 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 import net.princesssj.firstmod.item.ModItems;
 import net.princesssj.firstmod.menu.ModMenuTypes;
- import net.princesssj.firstmod.menu.custom.CrystallizerMenu;
-import net.princesssj.firstmod.menu.custom.CrystallizerScreen;
-import net.princesssj.firstmod.menu.custom.WarturtleScreen;
-import net.princesssj.firstmod.menu.custom.WarturtleMenu;
+import net.princesssj.firstmod.menu.custom.*;
 
 
 import static net.princesssj.firstmod.menu.ModMenuTypes.WARTURTLE_MENU;
@@ -74,6 +71,7 @@ public class FirstModClient {
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(CRYSTALLIZER_MENU.get(), CrystallizerScreen::new);
+        event.register(ModMenuTypes.COAL_GENERATOR_MENU.get(), CoalGeneratorScreen::new);
         event.register(WARTURTLE_MENU.get(), WarturtleScreen::new);
     }
 }

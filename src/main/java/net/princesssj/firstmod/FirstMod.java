@@ -132,6 +132,17 @@ public class FirstMod {
                 (be, side) -> be.energyStorage
         );
 
+        event.registerBlockEntity(
+                Capabilities.Energy.BLOCK,
+                ModBlockEntities.COAL_GENERATOR_BE.get(),
+                (be, side) -> be.energyStorage
+        );
+        event.registerBlockEntity(
+                Capabilities.Item.BLOCK,
+                ModBlockEntities.COAL_GENERATOR_BE.get(),
+                (be, side) -> be.inventory
+        );
+
         // Make sure your item handler capability is also registered if you haven't already:
         event.registerBlockEntity(
                 Capabilities.Item.BLOCK,

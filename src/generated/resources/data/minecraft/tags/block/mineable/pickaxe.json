@@ -12,6 +12,8 @@
     "firstmod:azurite_pressure_plate",
     "firstmod:azurite_button",
     "firstmod:azurite_lamp",
-    "firstmod:crystallizer"
+    "firstmod:crystallizer",
+    "firstmod:coal_generator",
+    "firstmod:creative_energy_source"
   ]
 }

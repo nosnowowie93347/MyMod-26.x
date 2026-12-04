@@ -4,18 +4,20 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
-import net.minecraft.client.data.models.model.ItemModelUtils;
-import net.minecraft.client.data.models.model.ModelTemplates;
-import net.minecraft.client.data.models.model.TextureMapping;
-import net.minecraft.client.data.models.model.TexturedModel;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.renderer.item.ClientItem;
 import net.minecraft.client.renderer.item.ConditionalItemModel;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.properties.conditional.HasComponent;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.Block;
 import net.princesssj.firstmod.FirstMod;
 import net.princesssj.firstmod.block.ModBlocks;
 import net.princesssj.firstmod.block.custom.AzuriteLampBlock;
+import net.princesssj.firstmod.block.custom.CoalGeneratorBlock;
 import net.princesssj.firstmod.block.custom.OnionCropBlock;
 import net.princesssj.firstmod.data.ModDataComponents;
 import net.princesssj.firstmod.item.ModArmorMaterials;
@@ -93,6 +95,7 @@ public class ModModelProvider extends ModelProvider {
 
         blockModels.createFurnace(ModBlocks.CRYSTALLIZER.get(), TexturedModel.ORIENTABLE);
         blockModels.createTrivialCube(ModBlocks.CREATIVE_ENERGY_SOURCE.get());
+        createCoalGenerator(blockModels, ModBlocks.COAL_GENERATOR.get());
 
         blockModels.woodProvider(ModBlocks.DRIFTWOOD_LOG.get()).logWithHorizontal(ModBlocks.DRIFTWOOD_LOG.get()).wood(ModBlocks.DRIFTWOOD_WOOD.get());
         blockModels.woodProvider(ModBlocks.STRIPPED_DRIFTWOOD_LOG.get()).logWithHorizontal(ModBlocks.STRIPPED_DRIFTWOOD_LOG.get()).wood(ModBlocks.STRIPPED_DRIFTWOOD_WOOD.get());
@@ -103,5 +106,38 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createPlantWithDefaultItem(ModBlocks.DRIFTWOOD_SAPLING.get(), ModBlocks.POTTED_DRIFTWOOD_SAPLING.get(), BlockModelGenerators.PlantType.NOT_TINTED);
 
         blockModels.createTrivialCube(ModBlocks.KAUPEN_PORTAL.get());
+    }
+
+    private void createCoalGenerator(BlockModelGenerators blockModels, Block block) {
+        Material top = new Material(Identifier.fromNamespaceAndPath(FirstMod.MOD_ID, "block/coal_generator_top"));
+        Material side = new Material(Identifier.fromNamespaceAndPath(FirstMod.MOD_ID, "block/coal_generator_side"));
+        Material frontOff = new Material(Identifier.fromNamespaceAndPath(FirstMod.MOD_ID, "block/coal_generator_front"));
+        Material frontOn = new Material(Identifier.fromNamespaceAndPath(FirstMod.MOD_ID, "block/coal_generator_front_on"));
+
+        // 1. Unlit orientable model (firstmod:block/coal_generator)
+        TextureMapping unlitMapping = new TextureMapping()
+                .put(TextureSlot.TOP, top)
+                .put(TextureSlot.SIDE, side)
+                .put(TextureSlot.FRONT, frontOff);
+        Identifier unlitModel = ModelTemplates.CUBE_ORIENTABLE.create(block, unlitMapping, blockModels.modelOutput);
+
+        // 2. Lit orientable model (firstmod:block/coal_generator_on)
+        TextureMapping litMapping = new TextureMapping()
+                .put(TextureSlot.TOP, top)
+                .put(TextureSlot.SIDE, side)
+                .put(TextureSlot.FRONT, frontOn);
+        Identifier litModel = ModelTemplates.CUBE_ORIENTABLE.createWithSuffix(block, "_on", litMapping, blockModels.modelOutput);
+
+        // 3. Blockstate with LIT (unlit/lit) and FACING (N/E/S/W) rotations
+        blockModels.blockStateOutput.accept(
+                MultiVariantGenerator.dispatch(block)
+                        .with(PropertyDispatch.initial(CoalGeneratorBlock.LIT)
+                                .select(false, BlockModelGenerators.plainVariant(unlitModel))
+                                .select(true, BlockModelGenerators.plainVariant(litModel)))
+                        .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING)
+        );
+
+        // 4. Client item model pointing to the unlit block model
+        blockModels.registerSimpleItemModel(block, ModelLocationUtils.getModelLocation(block));
     }
 }
