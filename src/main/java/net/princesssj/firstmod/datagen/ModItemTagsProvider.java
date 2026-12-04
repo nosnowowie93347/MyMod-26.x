@@ -25,6 +25,15 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(Items.COPPER_INGOT)
                 .add(ModItems.AZURITE.get());
 
+        tag(ModTags.Items.DRIFTWOOD_LOGS)
+                .add(ModBlocks.DRIFTWOOD_LOG.get().asItem())
+                .add(ModBlocks.DRIFTWOOD_WOOD.get().asItem())
+                .add(ModBlocks.STRIPPED_DRIFTWOOD_LOG.get().asItem())
+                .add(ModBlocks.STRIPPED_DRIFTWOOD_WOOD.get().asItem());
+
+        tag(ItemTags.LOGS_THAT_BURN)
+                .addTag(ModTags.Items.DRIFTWOOD_LOGS);
+
         tag(ModTags.Items.AZURITE_REPAIRABLE)
                 .add(ModItems.AZURITE.get());
 

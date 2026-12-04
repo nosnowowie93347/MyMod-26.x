@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "firstmod:item/energy_cable"
+    "model": "firstmod:block/energy_cable_core"
   }
 }

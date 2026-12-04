@@ -174,6 +174,5 @@ public class ModModelProvider extends ModelProvider {
         );
 
         // 2. Client item definition (uses your custom item model if present, or falls back to coreModel)
-        blockModels.registerSimpleItemModel(block, Identifier.fromNamespaceAndPath(FirstMod.MOD_ID, "item/energy_cable"));
-    }
+        blockModels.registerSimpleItemModel(block, coreModel);    }
 }

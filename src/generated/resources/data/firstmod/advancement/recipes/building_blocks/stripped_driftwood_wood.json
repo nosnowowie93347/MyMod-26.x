@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "firstmod:stripped_driftwood_log"
+        "recipe": "firstmod:stripped_driftwood_wood"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "firstmod:stripped_driftwood_log"
+      "firstmod:stripped_driftwood_wood"
     ]
   }
 }

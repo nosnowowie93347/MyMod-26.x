@@ -11,6 +11,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -115,10 +116,13 @@ public class CoalGeneratorBlockEntity extends BlockEntity implements MenuProvide
                 this.maxBurnTime = fuelBurnTime;
 
                 try (Transaction transaction = Transaction.openRoot()) {
-                    ItemStack remainder = fuelStack.getItem().getCraftingRemainder(fuelStack).create();
+                    ItemStackTemplate remainder = fuelStack.getItem().getCraftingRemainder(fuelStack);
                     inventory.extract(FUEL_SLOT, inventory.getResource(FUEL_SLOT), 1, transaction);
-                    if (!remainder.isEmpty() && inventory.getResource(FUEL_SLOT).isEmpty()) {
-                        inventory.set(FUEL_SLOT, ItemResource.of(remainder), remainder.getCount());
+                    if (remainder != null && inventory.getResource(FUEL_SLOT).isEmpty()) {
+                        ItemStack remainderStack = remainder.create();
+                        if (!remainderStack.isEmpty()) {
+                            inventory.insert(FUEL_SLOT, ItemResource.of(remainderStack), remainderStack.getCount(), transaction);
+                        }
                     }
                     transaction.commit();
                 }

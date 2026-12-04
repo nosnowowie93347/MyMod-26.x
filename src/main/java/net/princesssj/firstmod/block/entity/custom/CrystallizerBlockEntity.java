@@ -127,6 +127,7 @@ public class CrystallizerBlockEntity extends BlockEntity implements MenuProvider
         maxProgress = input.getIntOr("crystallizer.max_progress", 72);
 
         input.child("inventory").ifPresent(inventory::deserialize);
+
         input.child("energy").ifPresent(energyStorage::deserialize);
     }
 
@@ -159,6 +160,8 @@ public class CrystallizerBlockEntity extends BlockEntity implements MenuProvider
     }
 
     private void chargeFromBatterySlot() {
+        if (inventory.size() <= BATTERY_SLOT) return;
+
         if (inventory.getResource(BATTERY_SLOT).isEmpty()) {
             return;
         }
