@@ -22,9 +22,13 @@ import java.util.List;
 import java.util.Map;
 
 public class EnergyCableBlockEntity extends BlockEntity {
-    private static final int MAX_TRANSFER = 500;
+    public static final int MAX_TRANSFER = 15000;
 
-    public final SimpleEnergyHandler energyStorage = new SimpleEnergyHandler(1000, MAX_TRANSFER, MAX_TRANSFER) {
+    public int getMaxTransfer() {
+        return MAX_TRANSFER;
+    }
+
+    public final SimpleEnergyHandler energyStorage = new SimpleEnergyHandler(100000, MAX_TRANSFER, MAX_TRANSFER) {
         @Override
         protected void onEnergyChanged(int previousAmount) {
             super.onEnergyChanged(previousAmount);

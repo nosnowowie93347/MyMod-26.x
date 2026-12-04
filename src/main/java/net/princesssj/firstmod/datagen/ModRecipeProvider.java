@@ -44,6 +44,13 @@ public class ModRecipeProvider extends RecipeProvider {
 
     @Override
     protected void buildRecipes() {
+
+        ColliderRecipeBuilder.colliding(Items.NETHER_STAR, ModItems.SINGULARITY.get())
+                .energyPerTick(100_000L)
+                .duration(400)
+                .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+                .save(this.output, FirstMod.MOD_ID, "singularity_from_colliding");
+
         shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AZURITE_BLOCK.get())
                 .pattern("AAA")
                 .pattern("AAA")

@@ -91,6 +91,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add(ModBlocks.MATRIX_ENERGY_CELL.get(), "Energy Matrix Cell");
         add(ModBlocks.MATRIX_ENERGY_PROVIDER.get(), "Energy Matrix Provider");
 
+
+
         /* PAINTINGS & JUKEBOX */
         add("painting.firstmod.shrimp.title", "Shrimp");
         add("painting.firstmod.shrimp.author", "NanoAttack");

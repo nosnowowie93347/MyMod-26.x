@@ -39,7 +39,7 @@ public class CoalGeneratorBlockEntity extends BlockEntity implements MenuProvide
     };
 
     // 50,000 FE capacity, 0 max insert (generator only outputs), 500 FE/t max extract
-    public final SimpleEnergyHandler energyStorage = new SimpleEnergyHandler(50000, 0, 500) {
+    public final SimpleEnergyHandler energyStorage = new SimpleEnergyHandler(50000, 0, 5000) {
         @Override
         protected void onEnergyChanged(int previousAmount) {
             super.onEnergyChanged(previousAmount);
@@ -48,8 +48,8 @@ public class CoalGeneratorBlockEntity extends BlockEntity implements MenuProvide
     };
 
     private static final int FUEL_SLOT = 0;
-    private static final int FE_GENERATED_PER_TICK = 40;
-    private static final int FE_TRANSFER_PER_TICK = 200;
+    private static final int FE_GENERATED_PER_TICK = 200;
+    private static final int FE_TRANSFER_PER_TICK = 800;
 
     private final ContainerData data;
     private int burnTime = 0;

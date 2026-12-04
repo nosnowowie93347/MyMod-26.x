@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "firstmod:block/collider_controller",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "firstmod:block/collider_controller"
+    },
+    "facing=south": {
+      "model": "firstmod:block/collider_controller",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "firstmod:block/collider_controller",
+      "y": 270
+    }
+  }
+}

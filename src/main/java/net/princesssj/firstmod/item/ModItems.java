@@ -23,6 +23,8 @@ public class ModItems {
 
     public static final DeferredItem<Item> AZURITE = ITEMS.registerSimpleItem("azurite");
     public static final DeferredItem<Item> RAW_AZURITE = ITEMS.registerSimpleItem("raw_azurite");
+    public static final DeferredItem<Item> SINGULARITY = ITEMS.registerItem("singularity",
+            properties -> new Item(properties.rarity(Rarity.EPIC)));
 
     public static final DeferredItem<Item> METAL_DETECTOR = ITEMS.registerItem("metal_detector",
             properties -> new MetalDetectorItem(properties.durability(128)));
@@ -85,9 +87,6 @@ public class ModItems {
 
     public static final DeferredItem<Item> WARTURTLE_SPAWN_EGG = ITEMS.registerItem("warturtle_spawn_egg",
             properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.WARTURTLE.get())));
-
-
-
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

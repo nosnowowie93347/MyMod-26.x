@@ -7,6 +7,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.princesssj.firstmod.FirstMod;
+import net.princesssj.firstmod.recipe.custom.ColliderRecipe;
 import net.princesssj.firstmod.recipe.custom.CrystallizerRecipe;
 
 public class ModRecipes {
@@ -25,6 +26,16 @@ public class ModRecipes {
                 }
             });
 
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ColliderRecipe>> COLLIDER_SERIALIZER =
+            SERIALIZERS.register("colliding", () -> new RecipeSerializer<>(ColliderRecipe.CODEC, ColliderRecipe.STREAM_CODEC));
+
+    public static final DeferredHolder<RecipeType<?>, RecipeType<ColliderRecipe>> COLLIDER_TYPE =
+            TYPES.register("colliding", () -> new RecipeType<ColliderRecipe>() {
+                @Override
+                public String toString() {
+                    return "colliding";
+                }
+            });
 
     public static void register(IEventBus eventBus) {
         SERIALIZERS.register(eventBus);

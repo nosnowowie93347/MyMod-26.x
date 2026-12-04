@@ -3,9 +3,7 @@ package net.princesssj.firstmod.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -30,6 +28,7 @@ import net.princesssj.firstmod.multiblock.MatrixControllerBlock;
 import net.princesssj.firstmod.multiblock.MatrixPartBlock;
 import net.princesssj.firstmod.multiblock.MatrixPartType;
 import net.princesssj.firstmod.multiblock.MatrixPortBlock;
+import net.princesssj.firstmod.multiblock.collider.*;
 import net.princesssj.firstmod.worldgen.tree.ModTreeGrowers;
 
 import java.util.function.Consumer;
@@ -70,6 +69,33 @@ public class ModBlocks {
     public static final DeferredBlock<Block> MATRIX_ENERGY_PROVIDER = registerBlock("matrix_energy_provider",
             properties -> new MatrixPartBlock(MatrixPartType.PROVIDER, properties.strength(5F)
                     .requiresCorrectToolForDrops().sound(SoundType.METAL)));
+
+    // ---------------------------------------------------------------- Collider
+    public static final DeferredBlock<Block> COLLIDER_CASING = registerBlock("collider_casing",
+            properties -> new ColliderPartBlock(properties.strength(5F)
+                    .requiresCorrectToolForDrops().sound(SoundType.METAL), ColliderPartType.CASING));
+    public static final DeferredBlock<Block> COLLIDER_GLASS = registerBlock("collider_glass",
+            properties -> new ColliderGlassBlock(properties.strength(5F)
+                    .requiresCorrectToolForDrops().sound(SoundType.GLASS).noOcclusion()
+                    .isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false)
+                    .isRedstoneConductor((state, level, pos) -> false)));
+    public static final DeferredBlock<Block> COLLIDER_CONTROLLER = registerBlock("collider_controller",
+            properties -> new ColliderControllerBlock(properties.strength(5F)
+                    .requiresCorrectToolForDrops().sound(SoundType.METAL)));
+    public static final DeferredBlock<Block> COLLIDER_ITEM_PORT = registerBlock("collider_item_port",
+            properties -> new ColliderItemPortBlock(properties.strength(5F)
+                    .requiresCorrectToolForDrops().sound(SoundType.METAL)));
+    public static final DeferredBlock<Block> COLLIDER_POWER_PORT = registerBlock("collider_power_port",
+            properties -> new ColliderPowerPortBlock(properties.strength(5F)
+                    .requiresCorrectToolForDrops().sound(SoundType.METAL)));
+    public static final DeferredBlock<Block> MAGNETIC_COIL = registerBlock("magnetic_coil",
+            properties -> new ColliderPartBlock(properties.strength(5F)
+                    .requiresCorrectToolForDrops().sound(SoundType.METAL), ColliderPartType.COIL));
+    public static final DeferredBlock<Block> SINGULARITY_CORE = registerBlock("singularity_core",
+            properties -> new ColliderPartBlock(properties.strength(5F)
+                    .requiresCorrectToolForDrops().sound(SoundType.METAL)
+                    .lightLevel(state -> 10), ColliderPartType.CORE));
 
 
 

@@ -13,6 +13,9 @@ import net.princesssj.firstmod.block.entity.custom.CrystallizerBlockEntity;
 import net.princesssj.firstmod.block.entity.custom.EnergyCableBlockEntity;
 import net.princesssj.firstmod.multiblock.MatrixControllerBlockEntity;
 import net.princesssj.firstmod.multiblock.MatrixPortBlockEntity;
+import net.princesssj.firstmod.multiblock.collider.ColliderControllerBlockEntity;
+import net.princesssj.firstmod.multiblock.collider.ColliderItemPortBlockEntity;
+import net.princesssj.firstmod.multiblock.collider.ColliderPowerPortBlockEntity;
 
 import java.util.function.Supplier;
 
@@ -43,6 +46,16 @@ public class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MatrixPortBlockEntity>> MATRIX_PORT =
             BLOCK_ENTITIES.register("matrix_port_be", () -> new BlockEntityType<>(
                     MatrixPortBlockEntity::new, ModBlocks.MATRIX_PORT.get()));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ColliderControllerBlockEntity>> COLLIDER_CONTROLLER =
+            BLOCK_ENTITIES.register("collider_controller_be", () -> new BlockEntityType<>(
+                    ColliderControllerBlockEntity::new, ModBlocks.COLLIDER_CONTROLLER.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ColliderItemPortBlockEntity>> COLLIDER_ITEM_PORT =
+            BLOCK_ENTITIES.register("collider_item_port_be", () -> new BlockEntityType<>(
+                    ColliderItemPortBlockEntity::new, ModBlocks.COLLIDER_ITEM_PORT.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ColliderPowerPortBlockEntity>> COLLIDER_POWER_PORT =
+            BLOCK_ENTITIES.register("collider_power_port_be", () -> new BlockEntityType<>(
+                    ColliderPowerPortBlockEntity::new, ModBlocks.COLLIDER_POWER_PORT.get()));
 
 
 

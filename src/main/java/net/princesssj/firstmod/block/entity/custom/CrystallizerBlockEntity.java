@@ -1,6 +1,7 @@
 package net.princesssj.firstmod.block.entity.custom;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
@@ -66,6 +67,15 @@ public class CrystallizerBlockEntity extends BlockEntity implements MenuProvider
             CrystallizerBlockEntity.this.setChanged();
         }
     };
+
+    public @Nullable EnergyHandler getEnergyHandler(@Nullable Direction side) {
+        // Return energyStorage on the top face (and null for WTHIT/Jade inspection).
+        // Change `side == Direction.UP` to `true` if you want all sides to accept power.
+        if (side == null || side == Direction.UP) {
+            return energyStorage;
+        }
+        return null;
+    }
     private final ContainerData data;
     private int progress = 0;
     private int maxProgress = 72;

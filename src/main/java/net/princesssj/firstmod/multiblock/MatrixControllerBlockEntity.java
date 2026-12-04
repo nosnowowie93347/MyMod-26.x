@@ -29,7 +29,7 @@ public class MatrixControllerBlockEntity extends BlockEntity implements MenuProv
     /** FE stored per energy cell. */
     public static final long CELL_CAPACITY = 4_000_000_000L;
     /** FE/t (in and out, each) per energy provider. */
-    public static final long PROVIDER_RATE = 64_000L;
+    public static final long PROVIDER_RATE = 128_000L;
 
     private final LongEnergyStorage storage = new LongEnergyStorage(0L, 0L, this::setChanged);
     private MatrixValidator.Result structure = MatrixValidator.Result.invalid("Not checked yet");

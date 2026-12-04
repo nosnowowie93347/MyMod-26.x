@@ -20,9 +20,12 @@ import net.princesssj.firstmod.FirstMod;
 import net.princesssj.firstmod.block.ModBlocks;
 import net.princesssj.firstmod.menu.ModMenuTypes;
 import net.princesssj.firstmod.menu.custom.CoalGeneratorScreen;
+import net.princesssj.firstmod.menu.custom.ColliderControllerMenu;
+import net.princesssj.firstmod.menu.custom.ColliderControllerScreen;
 import net.princesssj.firstmod.menu.custom.CrystallizerMenu;
 import net.princesssj.firstmod.menu.custom.CrystallizerScreen;
 import net.princesssj.firstmod.recipe.ModRecipes;
+import net.princesssj.firstmod.recipe.custom.ColliderRecipe;
 import net.princesssj.firstmod.recipe.custom.CrystallizerRecipe;
 
 import java.util.ArrayList;
@@ -34,6 +37,7 @@ public class ModJEIPlugin implements IModPlugin {
     private static RecipeMap syncedRecipes = RecipeMap.EMPTY;
 
     public static final IRecipeType<RecipeHolder<CrystallizerRecipe>> CRYSTALLIZER = createRecipeHolderType("crystallizing");
+    public static final IRecipeType<RecipeHolder<ColliderRecipe>> COLLIDER = createRecipeHolderType("colliding");
     public static final IRecipeType<CoalGeneratorFuelRecipe> COAL_GENERATOR =
             IRecipeType.create(Identifier.fromNamespaceAndPath(FirstMod.MOD_ID, "coal_generating"), CoalGeneratorFuelRecipe.class);
 
@@ -47,12 +51,14 @@ public class ModJEIPlugin implements IModPlugin {
         var guiHelper = registration.getJeiHelpers().getGuiHelper();
         registration.addRecipeCategories(new CrystallizerRecipeCategory(guiHelper));
         registration.addRecipeCategories(new CoalGeneratorRecipeCategory(guiHelper));
+        registration.addRecipeCategories(new ColliderRecipeCategory(guiHelper));
     }
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         registration.addRecipes(CRYSTALLIZER, this.getRecipes(syncedRecipes, ModRecipes.CRYSTALLIZER_TYPE.get()));
         registration.addRecipes(COAL_GENERATOR, getCoalGeneratorFuelRecipes());
+        registration.addRecipes(COLLIDER, this.getRecipes(syncedRecipes, ModRecipes.COLLIDER_TYPE.get()));
     }
 
     private List<CoalGeneratorFuelRecipe> getCoalGeneratorFuelRecipes() {
@@ -71,7 +77,6 @@ public class ModJEIPlugin implements IModPlugin {
             }
         }
 
-        // Sort fuels from lowest to highest FE output (or reverse for highest first)
         recipes.sort(Comparator.comparingInt(CoalGeneratorFuelRecipe::totalEnergy));
         return recipes;
     }
@@ -95,12 +100,23 @@ public class ModJEIPlugin implements IModPlugin {
                 14,
                 COAL_GENERATOR
         );
+
+        registration.addRecipeClickArea(
+                ColliderControllerScreen.class,
+                78,
+                42,
+                32,
+                8,
+                COLLIDER
+        );
     }
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addCraftingStation(CRYSTALLIZER, new ItemStack(ModBlocks.CRYSTALLIZER.get()));
         registration.addCraftingStation(COAL_GENERATOR, new ItemStack(ModBlocks.COAL_GENERATOR.get()));
+        registration.addCraftingStation(COLLIDER, new ItemStack(ModBlocks.COLLIDER_CONTROLLER.get()));
+        registration.addCraftingStation(COLLIDER, new ItemStack(ModBlocks.COLLIDER_ITEM_PORT.get()));
     }
 
     @Override
@@ -114,10 +130,18 @@ public class ModJEIPlugin implements IModPlugin {
                 0,
                 36
         );
+
+        registration.addRecipeTransferHandler(
+                ColliderControllerMenu.class,
+                ModMenuTypes.COLLIDER_CONTROLLER_MENU.get(),
+                COLLIDER,
+                36,
+                1,
+                0,
+                36
+        );
     }
 
-    // From Occultism
-    // Under MIT License
     @SuppressWarnings({"unchecked", "rawtypes"})
     private <I extends RecipeInput, T extends Recipe<I>> List<RecipeHolder<T>> getRecipes(RecipeMap recipeMap, RecipeType<T> type) {
         return (List) recipeMap.byType(type);
@@ -133,7 +157,8 @@ public class ModJEIPlugin implements IModPlugin {
         @SubscribeEvent
         public static void onDatapackSync(OnDatapackSyncEvent event) {
             event.sendRecipes(
-                    ModRecipes.CRYSTALLIZER_TYPE.get()
+                    ModRecipes.CRYSTALLIZER_TYPE.get(),
+                    ModRecipes.COLLIDER_TYPE.get()
             );
         }
     }

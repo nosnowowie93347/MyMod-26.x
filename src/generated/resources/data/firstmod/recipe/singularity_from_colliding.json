@@ -1,0 +1,7 @@
+{
+  "type": "firstmod:colliding",
+  "ingredient": "minecraft:nether_star",
+  "result": {
+    "id": "firstmod:singularity"
+  }
+}

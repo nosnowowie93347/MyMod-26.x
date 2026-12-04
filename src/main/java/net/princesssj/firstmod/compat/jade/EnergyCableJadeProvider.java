@@ -23,6 +23,7 @@ public class EnergyCableJadeProvider {
             if (accessor.getBlockEntity() instanceof EnergyCableBlockEntity be) {
                 data.putInt("Energy", be.energyStorage.getAmountAsInt());
                 data.putInt("MaxEnergy", be.energyStorage.getCapacityAsInt());
+                data.putInt("MaxTransfer", be.getMaxTransfer());
             }
         }
 
@@ -40,11 +41,12 @@ public class EnergyCableJadeProvider {
             CompoundTag data = accessor.getServerData();
 
             int energy = data.getIntOr("Energy", 0);
-            int maxEnergy = data.getIntOr("MaxEnergy", 1000);
-            tooltip.add(Component.literal("Buffer: " + energy + " / " + maxEnergy + " FE"));
-            tooltip.add(Component.literal("Max Transfer: 500 FE/t"));
+            int maxEnergy = data.getIntOr("MaxEnergy", 100000);
+            int maxTransfer = data.getIntOr("MaxTransfer", EnergyCableBlockEntity.MAX_TRANSFER);
 
-            // Count connected sides directly from the client BlockState
+            tooltip.add(Component.literal("Buffer: " + energy + " / " + maxEnergy + " FE"));
+            tooltip.add(Component.literal("Max Transfer: " + maxTransfer + " FE/t"));
+
             BlockState state = accessor.getBlockState();
             int connections = 0;
             for (Direction dir : Direction.values()) {
@@ -56,7 +58,6 @@ public class EnergyCableJadeProvider {
 
             ConnectionMode lookedMode = state.getValue(EnergyCableBlock.PROPERTY_BY_DIRECTION.get(accessor.getSide()));
             tooltip.add(Component.literal("Side (" + accessor.getSide().getName() + "): " + lookedMode.getSerializedName().toUpperCase()));
-
         }
 
         @Override

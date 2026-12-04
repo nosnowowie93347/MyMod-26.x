@@ -84,6 +84,15 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.MATRIX_ENERGY_CELL.get());
         dropSelf(ModBlocks.MATRIX_ENERGY_PROVIDER.get());
 
+        dropSelf(ModBlocks.COLLIDER_CASING.get());
+        dropSelf(ModBlocks.COLLIDER_GLASS.get());
+        dropSelf(ModBlocks.MAGNETIC_COIL.get());
+        dropSelf(ModBlocks.SINGULARITY_CORE.get());
+        dropSelf(ModBlocks.COLLIDER_CONTROLLER.get());
+        dropSelf(ModBlocks.COLLIDER_POWER_PORT.get());
+        dropSelf(ModBlocks.COLLIDER_ITEM_PORT.get());
+
+
     }
 
     protected LootTable.Builder createMultipleOreDrops(Block block, Item item, float minDrops, float maxDrops) {

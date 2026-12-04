@@ -145,4 +145,12 @@ public class LongEnergyStorage extends SnapshotJournal<LongEnergyStorage.State> 
         // and validation clamps it then.
         energy = Math.max(0L, input.getLongOr("Energy", 0L));
     }
+
+    public long extractInternal(long maxAmount, TransactionContext transaction) {
+        if (maxAmount <= 0 || energy <= 0) return 0L;
+        long extracted = Math.min(energy, maxAmount);
+        updateSnapshots(transaction);
+        energy -= extracted;
+        return extracted;
+    }
 }

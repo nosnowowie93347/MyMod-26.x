@@ -4,6 +4,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.princesssj.firstmod.block.ModBlocks;
 import net.princesssj.firstmod.block.entity.ModBlockEntities;
+import net.princesssj.firstmod.block.entity.custom.CrystallizerBlockEntity;
 import net.princesssj.firstmod.block.entity.custom.EnergyCableBlockEntity;
 import net.princesssj.firstmod.data.ModDataComponents;
 import net.princesssj.firstmod.effect.ModEffects;
@@ -18,7 +19,6 @@ import net.princesssj.firstmod.stat.ModStats;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
@@ -26,21 +26,14 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 
-// The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(FirstMod.MOD_ID)
 public class FirstMod {
-    // Define mod id in a common place for everything to reference
     public static final String MOD_ID = "firstmod";
-    // Directly reference a slf4j logger
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    // The constructor for the mod class is the first code that is run when your mod is loaded.
-    // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public FirstMod(IEventBus modEventBus, ModContainer modContainer) {
-        // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
 
         ModItems.register(modEventBus);
@@ -63,15 +56,10 @@ public class FirstMod {
 
         ModEntities.register(modEventBus);
 
-        // Register ourselves for server and other game events we are interested in.
-        // Note that this is necessary if and only if we want *this* class (FirstMod) to respond directly to events.
-        // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
         NeoForge.EVENT_BUS.register(this);
 
-        // Register the item to a creative tab
         modEventBus.addListener(this::registerCapabilities);
 
-        // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
 
@@ -79,17 +67,16 @@ public class FirstMod {
 
     }
 
-    // You can use SubscribeEvent and let the Event Bus discover methods to call
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
-        // Do something when the server starts
         LOGGER.info("HELLO from server starting");
     }
+
     public void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(
                 Capabilities.Energy.BLOCK,
                 ModBlockEntities.CRYSTALLIZER_BE.get(),
-                (be, side) -> be.energyStorage
+                CrystallizerBlockEntity::getEnergyHandler
         );
 
         event.registerBlockEntity(
@@ -104,7 +91,6 @@ public class FirstMod {
                 EnergyCableBlockEntity::getEnergyHandler
         );
 
-
         event.registerBlockEntity(
                 Capabilities.Energy.BLOCK,
                 ModBlockEntities.COAL_GENERATOR_BE.get(),
@@ -116,18 +102,28 @@ public class FirstMod {
                 (be, side) -> be.inventory
         );
 
-        // Make sure your item handler capability is also registered if you haven't already:
         event.registerBlockEntity(
                 Capabilities.Item.BLOCK,
                 ModBlockEntities.CRYSTALLIZER_BE.get(),
                 (be, side) -> be.inventory
         );
 
-        // Energy matrix ports, so cables and machines can push into / pull out of the matrix
         event.registerBlockEntity(
                 Capabilities.Energy.BLOCK,
                 ModBlockEntities.MATRIX_PORT.get(),
                 (be, side) -> be.getEnergyHandler()
+        );
+
+        // Collider multiblock ports
+        event.registerBlockEntity(
+                Capabilities.Energy.BLOCK,
+                ModBlockEntities.COLLIDER_POWER_PORT.get(),
+                (be, side) -> be.getEnergyHandler()
+        );
+        event.registerBlockEntity(
+                Capabilities.Item.BLOCK,
+                ModBlockEntities.COLLIDER_ITEM_PORT.get(),
+                (be, side) -> be.getItemHandler()
         );
     }
 }

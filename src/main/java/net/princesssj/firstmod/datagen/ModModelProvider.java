@@ -2,7 +2,6 @@ package net.princesssj.firstmod.datagen;
 
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
-import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
 import net.minecraft.resources.Identifier;
@@ -36,6 +35,7 @@ public class ModModelProvider extends ModelProvider {
     protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         itemModels.generateFlatItem(ModItems.AZURITE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.RAW_AZURITE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.SINGULARITY.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.METAL_DETECTOR.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.ONION.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.END_FIRE_STARTER.get(), ModelTemplates.FLAT_ITEM);
@@ -120,6 +120,19 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTrivialCube(ModBlocks.MATRIX_PORT.get());
         blockModels.createTrivialCube(ModBlocks.MATRIX_ENERGY_CELL.get());
         blockModels.createTrivialCube(ModBlocks.MATRIX_ENERGY_PROVIDER.get());
+
+        blockModels.createTrivialCube(ModBlocks.COLLIDER_CASING.get());
+        blockModels.createTrivialCube(ModBlocks.COLLIDER_GLASS.get());
+        blockModels.createTrivialCube(ModBlocks.MAGNETIC_COIL.get());
+        blockModels.createTrivialCube(ModBlocks.SINGULARITY_CORE.get());
+        blockModels.createTrivialCube(ModBlocks.COLLIDER_POWER_PORT.get());
+        blockModels.createTrivialCube(ModBlocks.COLLIDER_ITEM_PORT.get());
+
+// Horizontally rotated controller (expects collider_controller_front.png, _side.png, _top.png)
+        blockModels.createHorizontallyRotatedBlock(
+                ModBlocks.COLLIDER_CONTROLLER.get(),
+                TexturedModel.ORIENTABLE_ONLY_TOP
+        );
     }
 
     private void createCoalGenerator(BlockModelGenerators blockModels, Block block) {
