@@ -114,6 +114,16 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createPlantWithDefaultItem(ModBlocks.DRIFTWOOD_SAPLING.get(), ModBlocks.POTTED_DRIFTWOOD_SAPLING.get(), BlockModelGenerators.PlantType.NOT_TINTED);
 
         blockModels.createTrivialCube(ModBlocks.KAUPEN_PORTAL.get());
+
+        /* ENERGY MATRIX */
+        // Plain cube_all models; each uses textures/block/<block name>.png.
+        // The glass needs no render type: its see-through pixels make it render as cutout.
+        blockModels.createTrivialCube(ModBlocks.MATRIX_CASING.get());
+        blockModels.createTrivialCube(ModBlocks.MATRIX_GLASS.get());
+        blockModels.createTrivialCube(ModBlocks.MATRIX_CONTROLLER.get());
+        blockModels.createTrivialCube(ModBlocks.MATRIX_PORT.get());
+        blockModels.createTrivialCube(ModBlocks.MATRIX_ENERGY_CELL.get());
+        blockModels.createTrivialCube(ModBlocks.MATRIX_ENERGY_PROVIDER.get());
     }
 
     private void createCoalGenerator(BlockModelGenerators blockModels, Block block) {

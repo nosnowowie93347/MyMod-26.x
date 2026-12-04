@@ -84,6 +84,13 @@ public class ModLanguageProvider extends LanguageProvider {
 
         add(ModBlocks.KAUPEN_PORTAL.get(), "Kaupen Portal");
 
+        add(ModBlocks.MATRIX_CASING.get(), "Energy Matrix Casing");
+        add(ModBlocks.MATRIX_GLASS.get(), "Energy Matrix Glass");
+        add(ModBlocks.MATRIX_CONTROLLER.get(), "Energy Matrix Controller");
+        add(ModBlocks.MATRIX_PORT.get(), "Energy Matrix Port");
+        add(ModBlocks.MATRIX_ENERGY_CELL.get(), "Energy Matrix Cell");
+        add(ModBlocks.MATRIX_ENERGY_PROVIDER.get(), "Energy Matrix Provider");
+
         /* PAINTINGS & JUKEBOX */
         add("painting.firstmod.shrimp.title", "Shrimp");
         add("painting.firstmod.shrimp.author", "NanoAttack");

@@ -122,5 +122,12 @@ public class FirstMod {
                 ModBlockEntities.CRYSTALLIZER_BE.get(),
                 (be, side) -> be.inventory
         );
+
+        // Energy matrix ports, so cables and machines can push into / pull out of the matrix
+        event.registerBlockEntity(
+                Capabilities.Energy.BLOCK,
+                ModBlockEntities.MATRIX_PORT.get(),
+                (be, side) -> be.getEnergyHandler()
+        );
     }
 }

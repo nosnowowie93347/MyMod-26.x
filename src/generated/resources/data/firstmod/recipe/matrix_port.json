@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "energy_matrix",
+  "key": {
+    "A": "firstmod:azurite",
+    "C": "firstmod:matrix_casing",
+    "E": "firstmod:energy_cable"
+  },
+  "pattern": [
+    " C ",
+    "EAE",
+    " C "
+  ],
+  "result": {
+    "count": 2,
+    "id": "firstmod:matrix_port"
+  }
+}

@@ -26,6 +26,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.princesssj.firstmod.FirstMod;
 import net.princesssj.firstmod.block.custom.*;
 import net.princesssj.firstmod.item.ModItems;
+import net.princesssj.firstmod.multiblock.MatrixControllerBlock;
+import net.princesssj.firstmod.multiblock.MatrixPartBlock;
+import net.princesssj.firstmod.multiblock.MatrixPartType;
+import net.princesssj.firstmod.multiblock.MatrixPortBlock;
 import net.princesssj.firstmod.worldgen.tree.ModTreeGrowers;
 
 import java.util.function.Consumer;
@@ -43,6 +47,29 @@ public class ModBlocks {
                     .lightLevel(state -> state.getValue(CoalGeneratorBlock.LIT) ? 13 : 0)));
     public static final DeferredBlock<Block> ENERGY_CABLE = registerBlock("energy_cable",
             properties -> new EnergyCableBlock(properties.strength(1.0F).sound(SoundType.COPPER).noOcclusion()));
+
+    // ---------------------------------------------------------------- Energy matrix
+    public static final DeferredBlock<Block> MATRIX_CASING = registerBlock("matrix_casing",
+            properties -> new MatrixPartBlock(MatrixPartType.CASING, properties.strength(5F)
+                    .requiresCorrectToolForDrops().sound(SoundType.METAL)));
+    public static final DeferredBlock<Block> MATRIX_GLASS = registerBlock("matrix_glass",
+            properties -> new MatrixPartBlock(MatrixPartType.GLASS, properties.strength(5F)
+                    .requiresCorrectToolForDrops().sound(SoundType.GLASS).noOcclusion()
+                    .isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false)
+                    .isRedstoneConductor((state, level, pos) -> false)));
+    public static final DeferredBlock<Block> MATRIX_CONTROLLER = registerBlock("matrix_controller",
+            properties -> new MatrixControllerBlock(properties.strength(5F)
+                    .requiresCorrectToolForDrops().sound(SoundType.METAL)));
+    public static final DeferredBlock<Block> MATRIX_PORT = registerBlock("matrix_port",
+            properties -> new MatrixPortBlock(properties.strength(5F)
+                    .requiresCorrectToolForDrops().sound(SoundType.METAL)));
+    public static final DeferredBlock<Block> MATRIX_ENERGY_CELL = registerBlock("matrix_energy_cell",
+            properties -> new MatrixPartBlock(MatrixPartType.CELL, properties.strength(5F)
+                    .requiresCorrectToolForDrops().sound(SoundType.METAL)));
+    public static final DeferredBlock<Block> MATRIX_ENERGY_PROVIDER = registerBlock("matrix_energy_provider",
+            properties -> new MatrixPartBlock(MatrixPartType.PROVIDER, properties.strength(5F)
+                    .requiresCorrectToolForDrops().sound(SoundType.METAL)));
 
 
 

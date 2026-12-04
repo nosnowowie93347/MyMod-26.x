@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "energy_matrix",
+  "key": {
+    "C": "firstmod:matrix_casing",
+    "G": "minecraft:glass"
+  },
+  "pattern": [
+    " C ",
+    "CGC",
+    " C "
+  ],
+  "result": {
+    "count": 4,
+    "id": "firstmod:matrix_glass"
+  }
+}

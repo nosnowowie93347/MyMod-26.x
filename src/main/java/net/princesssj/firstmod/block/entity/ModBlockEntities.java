@@ -11,6 +11,8 @@ import net.princesssj.firstmod.block.entity.custom.CoalGeneratorBlockEntity;
 import net.princesssj.firstmod.block.entity.custom.CreativeEnergyBlockEntity;
 import net.princesssj.firstmod.block.entity.custom.CrystallizerBlockEntity;
 import net.princesssj.firstmod.block.entity.custom.EnergyCableBlockEntity;
+import net.princesssj.firstmod.multiblock.MatrixControllerBlockEntity;
+import net.princesssj.firstmod.multiblock.MatrixPortBlockEntity;
 
 import java.util.function.Supplier;
 
@@ -33,7 +35,14 @@ public class ModBlockEntities {
             BLOCK_ENTITIES.register("energy_cable_be", () -> new BlockEntityType<>(
                     EnergyCableBlockEntity::new, ModBlocks.ENERGY_CABLE.get()));
 
-
+    // ---------------------------------------------------------------- Energy matrix
+    // Names must stay MATRIX_CONTROLLER / MATRIX_PORT: the matrix classes refer to them.
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MatrixControllerBlockEntity>> MATRIX_CONTROLLER =
+            BLOCK_ENTITIES.register("matrix_controller_be", () -> new BlockEntityType<>(
+                    MatrixControllerBlockEntity::new, ModBlocks.MATRIX_CONTROLLER.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MatrixPortBlockEntity>> MATRIX_PORT =
+            BLOCK_ENTITIES.register("matrix_port_be", () -> new BlockEntityType<>(
+                    MatrixPortBlockEntity::new, ModBlocks.MATRIX_PORT.get()));
 
 
 

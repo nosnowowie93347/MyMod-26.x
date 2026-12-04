@@ -257,6 +257,72 @@ public class ModRecipeProvider extends RecipeProvider {
         woodFromLogs(ModBlocks.STRIPPED_DRIFTWOOD_WOOD, ModBlocks.STRIPPED_DRIFTWOOD_LOG);
         planksFromLog(ModBlocks.DRIFTWOOD_PLANKS, ModTags.Items.DRIFTWOOD_LOGS, 4);
 
+        /* ENERGY MATRIX */
+        shaped(RecipeCategory.MISC, ModBlocks.MATRIX_CASING.get(), 4)
+                .pattern("IAI")
+                .pattern("A A")
+                .pattern("IAI")
+                .define('I', Items.IRON_INGOT)
+                .define('A', ModItems.AZURITE.get())
+                .unlockedBy(getHasName(ModItems.AZURITE.get()), has(ModItems.AZURITE))
+                .group("energy_matrix")
+                .save(output);
+
+        shaped(RecipeCategory.MISC, ModBlocks.MATRIX_GLASS.get(), 4)
+                .pattern(" C ")
+                .pattern("CGC")
+                .pattern(" C ")
+                .define('C', ModBlocks.MATRIX_CASING.get())
+                .define('G', Items.GLASS)
+                .unlockedBy(getHasName(ModBlocks.MATRIX_CASING.get()), has(ModBlocks.MATRIX_CASING))
+                .group("energy_matrix")
+                .save(output);
+
+        shaped(RecipeCategory.MISC, ModBlocks.MATRIX_CONTROLLER.get())
+                .pattern("CRC")
+                .pattern("AGA")
+                .pattern("CRC")
+                .define('C', ModBlocks.MATRIX_CASING.get())
+                .define('R', Items.REDSTONE)
+                .define('A', ModItems.AZURITE.get())
+                .define('G', Items.COMPARATOR)
+                .unlockedBy(getHasName(ModBlocks.MATRIX_CASING.get()), has(ModBlocks.MATRIX_CASING))
+                .group("energy_matrix")
+                .save(output);
+
+        shaped(RecipeCategory.MISC, ModBlocks.MATRIX_PORT.get(), 2)
+                .pattern(" C ")
+                .pattern("EAE")
+                .pattern(" C ")
+                .define('C', ModBlocks.MATRIX_CASING.get())
+                .define('E', ModBlocks.ENERGY_CABLE.get())
+                .define('A', ModItems.AZURITE.get())
+                .unlockedBy(getHasName(ModBlocks.MATRIX_CASING.get()), has(ModBlocks.MATRIX_CASING))
+                .group("energy_matrix")
+                .save(output);
+
+        shaped(RecipeCategory.MISC, ModBlocks.MATRIX_ENERGY_CELL.get())
+                .pattern("ARA")
+                .pattern("RBR")
+                .pattern("ARA")
+                .define('A', ModItems.AZURITE.get())
+                .define('R', Items.REDSTONE_BLOCK)
+                .define('B', ModBlocks.AZURITE_BLOCK.get())
+                .unlockedBy(getHasName(ModBlocks.MATRIX_CASING.get()), has(ModBlocks.MATRIX_CASING))
+                .group("energy_matrix")
+                .save(output);
+
+        shaped(RecipeCategory.MISC, ModBlocks.MATRIX_ENERGY_PROVIDER.get())
+                .pattern("GEG")
+                .pattern("ECE")
+                .pattern("GEG")
+                .define('G', Items.GOLD_INGOT)
+                .define('E', ModBlocks.ENERGY_CABLE.get())
+                .define('C', ModBlocks.MATRIX_CASING.get())
+                .unlockedBy(getHasName(ModBlocks.MATRIX_CASING.get()), has(ModBlocks.MATRIX_CASING))
+                .group("energy_matrix")
+                .save(output);
+
     }
 
     @Override

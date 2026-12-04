@@ -1,5 +1,11 @@
 {
   "values": [
-    "firstmod:azurite_deepslate_ore"
+    "firstmod:azurite_deepslate_ore",
+    "firstmod:matrix_casing",
+    "firstmod:matrix_glass",
+    "firstmod:matrix_controller",
+    "firstmod:matrix_port",
+    "firstmod:matrix_energy_cell",
+    "firstmod:matrix_energy_provider"
   ]
 }

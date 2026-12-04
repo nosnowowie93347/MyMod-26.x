@@ -34,7 +34,13 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.CRYSTALLIZER.get())
                 .add(ModBlocks.COAL_GENERATOR.get())
                 .add(ModBlocks.ENERGY_CABLE.get())
-                .add(ModBlocks.CREATIVE_ENERGY_SOURCE.get());
+                .add(ModBlocks.CREATIVE_ENERGY_SOURCE.get())
+                .add(ModBlocks.MATRIX_CASING.get())
+                .add(ModBlocks.MATRIX_GLASS.get())
+                .add(ModBlocks.MATRIX_CONTROLLER.get())
+                .add(ModBlocks.MATRIX_PORT.get())
+                .add(ModBlocks.MATRIX_ENERGY_CELL.get())
+                .add(ModBlocks.MATRIX_ENERGY_PROVIDER.get());
 
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(ModBlocks.AZURITE_BLOCK.get())
@@ -44,7 +50,13 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.DRIFTWOOD_WOOD.get());
 
         tag(BlockTags.NEEDS_IRON_TOOL)
-                .add(ModBlocks.AZURITE_DEEPSLATE_ORE.get());
+                .add(ModBlocks.AZURITE_DEEPSLATE_ORE.get())
+                .add(ModBlocks.MATRIX_CASING.get())
+                .add(ModBlocks.MATRIX_GLASS.get())
+                .add(ModBlocks.MATRIX_CONTROLLER.get())
+                .add(ModBlocks.MATRIX_PORT.get())
+                .add(ModBlocks.MATRIX_ENERGY_CELL.get())
+                .add(ModBlocks.MATRIX_ENERGY_PROVIDER.get());
         tag(BlockTags.NEEDS_DIAMOND_TOOL)
                 .add(ModBlocks.AZURITE_NETHER_ORE.get());
         tag(Tags.Blocks.NEEDS_NETHERITE_TOOL)

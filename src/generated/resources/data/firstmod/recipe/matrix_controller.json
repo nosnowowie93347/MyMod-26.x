@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "energy_matrix",
+  "key": {
+    "A": "firstmod:azurite",
+    "C": "firstmod:matrix_casing",
+    "G": "minecraft:comparator",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "CRC",
+    "AGA",
+    "CRC"
+  ],
+  "result": {
+    "id": "firstmod:matrix_controller"
+  }
+}

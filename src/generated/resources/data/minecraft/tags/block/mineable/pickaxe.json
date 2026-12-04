@@ -15,6 +15,12 @@
     "firstmod:crystallizer",
     "firstmod:coal_generator",
     "firstmod:energy_cable",
-    "firstmod:creative_energy_source"
+    "firstmod:creative_energy_source",
+    "firstmod:matrix_casing",
+    "firstmod:matrix_glass",
+    "firstmod:matrix_controller",
+    "firstmod:matrix_port",
+    "firstmod:matrix_energy_cell",
+    "firstmod:matrix_energy_provider"
   ]
 }

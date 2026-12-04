@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "energy_matrix",
+  "key": {
+    "A": "firstmod:azurite",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "IAI",
+    "A A",
+    "IAI"
+  ],
+  "result": {
+    "count": 4,
+    "id": "firstmod:matrix_casing"
+  }
+}

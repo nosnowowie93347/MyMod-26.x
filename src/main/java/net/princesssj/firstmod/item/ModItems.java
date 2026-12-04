@@ -41,7 +41,7 @@ public class ModItems {
     public static final DeferredItem<Item> AZURITE_SWORD = ITEMS.registerItem("azurite_sword",
             properties -> new Item(properties.sword(ModToolTiers.AZURITE, 5, -2.4f)));
     public static final DeferredItem<Item> AZURITE_PICKAXE = ITEMS.registerItem("azurite_pickaxe",
-            properties -> new Item(properties.pickaxe(ModToolTiers.AZURITE, 1, -2.8f)));
+            properties -> new Item(properties.pickaxe(ModToolTiers.AZURITE_PICKAXE, 1, -2.8f)));
     public static final DeferredItem<Item> AZURITE_SHOVEL = ITEMS.registerItem("azurite_shovel",
             properties -> new ShovelItem(ModToolTiers.AZURITE, 1.5f, -3.0f, properties));
     public static final DeferredItem<Item> AZURITE_AXE = ITEMS.registerItem("azurite_axe",
