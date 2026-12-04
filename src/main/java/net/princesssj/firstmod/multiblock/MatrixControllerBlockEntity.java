@@ -12,8 +12,6 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.princesssj.firstmod.block.entity.ModBlockEntities; // adjust to wherever yours lives
 import net.princesssj.firstmod.energy.LongEnergyStorage;
 import org.jetbrains.annotations.Nullable;
-// Add these imports to MatrixControllerBlockEntity.java
-import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
