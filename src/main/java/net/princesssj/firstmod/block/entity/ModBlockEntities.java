@@ -10,6 +10,7 @@ import net.princesssj.firstmod.block.ModBlocks;
 import net.princesssj.firstmod.block.entity.custom.CoalGeneratorBlockEntity;
 import net.princesssj.firstmod.block.entity.custom.CreativeEnergyBlockEntity;
 import net.princesssj.firstmod.block.entity.custom.CrystallizerBlockEntity;
+import net.princesssj.firstmod.block.entity.custom.EnergyCableBlockEntity;
 
 import java.util.function.Supplier;
 
@@ -28,6 +29,10 @@ public class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoalGeneratorBlockEntity>> COAL_GENERATOR_BE =
             BLOCK_ENTITIES.register("coal_generator_be", () -> new BlockEntityType<>(
                     CoalGeneratorBlockEntity::new, ModBlocks.COAL_GENERATOR.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EnergyCableBlockEntity>> ENERGY_CABLE_BE =
+            BLOCK_ENTITIES.register("energy_cable_be", () -> new BlockEntityType<>(
+                    EnergyCableBlockEntity::new, ModBlocks.ENERGY_CABLE.get()));
+
 
 
 

@@ -4,6 +4,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.princesssj.firstmod.block.ModBlocks;
 import net.princesssj.firstmod.block.entity.ModBlockEntities;
+import net.princesssj.firstmod.block.entity.custom.EnergyCableBlockEntity;
 import net.princesssj.firstmod.data.ModDataComponents;
 import net.princesssj.firstmod.effect.ModEffects;
 import net.princesssj.firstmod.entity.ModEntities;
@@ -96,6 +97,8 @@ public class FirstMod {
             event.accept(ModItems.AZURITE_HORSE_ARMOR);
         }
         if(event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(ModBlocks.ENERGY_CABLE);
+            event.accept(ModBlocks.COAL_GENERATOR);
             event.accept(ModBlocks.CREATIVE_ENERGY_SOURCE);
             event.accept(ModItems.AZURITE_PICKAXE);
             event.accept(ModItems.AZURITE_SHOVEL);
@@ -131,6 +134,13 @@ public class FirstMod {
                 ModBlockEntities.CREATIVE_ENERGY_BE.get(),
                 (be, side) -> be.energyStorage
         );
+
+        event.registerBlockEntity(
+                Capabilities.Energy.BLOCK,
+                ModBlockEntities.ENERGY_CABLE_BE.get(),
+                EnergyCableBlockEntity::getEnergyHandler
+        );
+
 
         event.registerBlockEntity(
                 Capabilities.Energy.BLOCK,

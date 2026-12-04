@@ -33,6 +33,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.AZURITE_LAMP.get())
                 .add(ModBlocks.CRYSTALLIZER.get())
                 .add(ModBlocks.COAL_GENERATOR.get())
+                .add(ModBlocks.ENERGY_CABLE.get())
                 .add(ModBlocks.CREATIVE_ENERGY_SOURCE.get());
 
         tag(BlockTags.MINEABLE_WITH_AXE)

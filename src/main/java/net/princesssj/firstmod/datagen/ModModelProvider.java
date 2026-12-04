@@ -2,6 +2,13 @@ package net.princesssj.firstmod.datagen;
 
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.Block;
+import net.princesssj.firstmod.FirstMod;
+import net.princesssj.firstmod.block.custom.EnergyCableBlock;
 import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
@@ -96,6 +103,7 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createFurnace(ModBlocks.CRYSTALLIZER.get(), TexturedModel.ORIENTABLE);
         blockModels.createTrivialCube(ModBlocks.CREATIVE_ENERGY_SOURCE.get());
         createCoalGenerator(blockModels, ModBlocks.COAL_GENERATOR.get());
+        createEnergyCable(blockModels, ModBlocks.ENERGY_CABLE.get());
 
         blockModels.woodProvider(ModBlocks.DRIFTWOOD_LOG.get()).logWithHorizontal(ModBlocks.DRIFTWOOD_LOG.get()).wood(ModBlocks.DRIFTWOOD_WOOD.get());
         blockModels.woodProvider(ModBlocks.STRIPPED_DRIFTWOOD_LOG.get()).logWithHorizontal(ModBlocks.STRIPPED_DRIFTWOOD_LOG.get()).wood(ModBlocks.STRIPPED_DRIFTWOOD_WOOD.get());
@@ -139,5 +147,33 @@ public class ModModelProvider extends ModelProvider {
 
         // 4. Client item model pointing to the unlit block model
         blockModels.registerSimpleItemModel(block, ModelLocationUtils.getModelLocation(block));
+    }
+
+    private void createEnergyCable(BlockModelGenerators blockModels, Block block) {
+        Identifier coreModel = Identifier.fromNamespaceAndPath(FirstMod.MOD_ID, "block/energy_cable_core");
+        Identifier armModel = Identifier.fromNamespaceAndPath(FirstMod.MOD_ID, "block/energy_cable_arm");
+
+        MultiVariant coreVariant = BlockModelGenerators.plainVariant(coreModel);
+        MultiVariant armVariant = BlockModelGenerators.plainVariant(armModel);
+
+        // 1. Multipart blockstate with center core + 6 directional arms
+        blockModels.blockStateOutput.accept(
+                MultiPartGenerator.multiPart(block)
+                        .with(coreVariant)
+                        .with(BlockModelGenerators.condition().term(EnergyCableBlock.NORTH, true), armVariant)
+                        .with(BlockModelGenerators.condition().term(EnergyCableBlock.EAST, true),
+                                armVariant.with(BlockModelGenerators.Y_ROT_90))
+                        .with(BlockModelGenerators.condition().term(EnergyCableBlock.SOUTH, true),
+                                armVariant.with(BlockModelGenerators.Y_ROT_180))
+                        .with(BlockModelGenerators.condition().term(EnergyCableBlock.WEST, true),
+                                armVariant.with(BlockModelGenerators.Y_ROT_270))
+                        .with(BlockModelGenerators.condition().term(EnergyCableBlock.UP, true),
+                                armVariant.with(BlockModelGenerators.X_ROT_270))
+                        .with(BlockModelGenerators.condition().term(EnergyCableBlock.DOWN, true),
+                                armVariant.with(BlockModelGenerators.X_ROT_90))
+        );
+
+        // 2. Client item definition (uses your custom item model if present, or falls back to coreModel)
+        blockModels.registerSimpleItemModel(block, Identifier.fromNamespaceAndPath(FirstMod.MOD_ID, "item/energy_cable"));
     }
 }

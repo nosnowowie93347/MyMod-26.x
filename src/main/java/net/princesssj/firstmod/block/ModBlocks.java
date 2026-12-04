@@ -41,6 +41,9 @@ public class ModBlocks {
             properties -> new CoalGeneratorBlock(properties.strength(3.5F)
                     .requiresCorrectToolForDrops()
                     .lightLevel(state -> state.getValue(CoalGeneratorBlock.LIT) ? 13 : 0)));
+    public static final DeferredBlock<Block> ENERGY_CABLE = registerBlock("energy_cable",
+            properties -> new EnergyCableBlock(properties.strength(1.0F).sound(SoundType.COPPER).noOcclusion()));
+
 
 
     public static final DeferredBlock<Block> AZURITE_BLOCK = registerBlock("azurite_block",

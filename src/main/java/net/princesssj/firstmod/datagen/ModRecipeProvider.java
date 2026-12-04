@@ -53,6 +53,27 @@ public class ModRecipeProvider extends RecipeProvider {
                 .group("azurite")
                 .save(output);
 
+        shaped(RecipeCategory.MISC, ModBlocks.ENERGY_CABLE.get(), 6)
+                .pattern("CCC")
+                .pattern("RAR")
+                .pattern("CCC")
+                .define('C', Items.COPPER_INGOT)
+                .define('R', Items.REDSTONE)
+                .define('A', ModItems.AZURITE.get())
+                .unlockedBy("has_azurite", has(ModItems.AZURITE.get()))
+                .save(output);
+
+        shaped(RecipeCategory.MISC, ModBlocks.COAL_GENERATOR.get())
+                .pattern("III")
+                .pattern("IFI")
+                .pattern("RAR")
+                .define('I', Items.IRON_INGOT)
+                .define('F', Items.FURNACE)
+                .define('R', Items.REDSTONE)
+                .define('A', ModItems.AZURITE.get())
+                .unlockedBy("has_furnace", has(Items.FURNACE))
+                .save(output);
+
         shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CRYSTALLIZER.get())
                 .pattern("AAA")
                 .pattern("AAA")
